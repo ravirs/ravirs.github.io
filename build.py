@@ -23,6 +23,7 @@ import json
 import re
 import shutil
 import sys
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
@@ -66,11 +67,31 @@ def load_systems(cfg: dict) -> dict:
     return json.loads(snap.read_text()) if snap.exists() else {"kpis": {}, "projects": {}}
 
 
+def _ssl_context():
+    """python.org builds on macOS ship without system CAs; fall back to certifi or the system bundle when present."""
+    import ssl
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        pass
+    for path in ("/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt"):
+        if Path(path).exists():
+            return ssl.create_default_context(cafile=path)
+    return ssl.create_default_context()
+
+
 def _get(url: str) -> bytes | None:
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "profile-hub-build"}), timeout=8) as r:
+        req = urllib.request.Request(url, headers={"User-Agent": "profile-hub-build"})
+        with urllib.request.urlopen(req, timeout=8, context=_ssl_context()) as r:
             return r.read() if r.status == 200 else None
-    except Exception:
+    except urllib.error.HTTPError as ex:
+        if ex.code != 404:
+            print(f"  {url}: HTTP {ex.code}")
+        return None
+    except Exception as ex:
+        print(f"  {url}: {type(ex).__name__}: {ex}")
         return None
 
 
