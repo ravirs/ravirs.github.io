@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "clearspoke",
+  "name": "Clearspoke",
+  "full_name": "Clearspoke: Speaking Coach",
+  "section": "ios",
+  "order": 1,
+  "kind": "iPhone app",
+  "tagline": "A private speaking coach: record a take, see your fillers, pace and pauses, get one thing to fix, then try again.",
+  "summary": "Clearspoke helps you rehearse meetings, presentations and impromptu answers one short take at a time. Everything runs on the iPhone: recording, transcription, the metrics and the coaching. There is no account, backend or cloud AI.",
+  "status": "live",
+  "status_note": "Version 1.0, November 2026 · free",
+  "platforms": [
+    "iPhone"
+  ],
+  "stack": [
+    "Swift",
+    "SwiftUI",
+    "SwiftData",
+    "Speech",
+    "Accelerate",
+    "Foundation Models",
+    "AVFoundation",
+    "App Store"
+  ],
+  "highlights": [
+    "Fully on-device: audio and transcripts never leave the phone and are excluded from backups.",
+    "Signal pipeline for silences, loudness and pitch (Accelerate) plus on-device transcription. When a metric can't be measured it says “Not available” instead of showing a fake zero.",
+    "Coaching is evidence-linked: one win, one focus and one drill per take, and take 1 vs take 2 comparison.",
+    "39 unit tests on the core analysis package. A synthetic 165 words-per-minute take measured 164."
+  ],
+  "links": {
+    "app_store": "https://apps.apple.com/us/app/clearspoke-speaking-coach/id6837568923",
+    "site": "",
+    "support": "https://ravirs.github.io/clearspoke/",
+    "privacy": "https://ravirs.github.io/clearspoke/privacy.html",
+    "source": "",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/clearspoke-ios",
+  "source_visibility": "private",
+  "images": {
+    "icon": "img/clearspoke/icon.png",
+    "shots": [
+      "img/clearspoke/01-home.jpg",
+      "img/clearspoke/02-coaching.jpg",
+      "img/clearspoke/03-metrics.jpg",
+      "img/clearspoke/05-compare.jpg"
+    ]
+  },
+  "updated": "2026-11-21",
+  "hidden": false
+}

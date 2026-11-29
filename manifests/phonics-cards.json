@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "phonics-cards",
+  "name": "Phonics Cards",
+  "full_name": "Phonics Cards for Kids",
+  "section": "ios",
+  "order": 6,
+  "kind": "iPhone app",
+  "tagline": "120 phonogram cards, 480 illustrated words with tap-to-hear audio, and 120 sentences read aloud with word highlighting.",
+  "summary": "Free phonics flashcards and read-aloud practice across 4 levels and 20 stages. Recorded pronunciations where available, on-device speech for the rest, and progress that stays on the device.",
+  "status": "live",
+  "status_note": "Version 1.0, October 2026 · free · listed as “Phonics Cards for Kids”",
+  "platforms": [
+    "iPhone"
+  ],
+  "stack": [
+    "Swift",
+    "SwiftUI",
+    "AVFoundation",
+    "Speech",
+    "Python",
+    "App Store"
+  ],
+  "highlights": [
+    "A validated JSON curriculum (120 cards, 480 words, 120 sentences) generated and checked by Python scripts.",
+    "Word-by-word highlighting while sentences are read aloud.",
+    "Works offline, with no account, ads or in-app purchases."
+  ],
+  "links": {
+    "app_store": "https://apps.apple.com/us/app/phonics-cards-for-kids/id6823733088",
+    "site": "https://ravirs.github.io/phonics-cards/",
+    "support": "https://ravirs.github.io/phonics-cards/support.html",
+    "privacy": "https://ravirs.github.io/phonics-cards/privacy.html",
+    "source": "",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "",
+  "source_visibility": "private",
+  "images": {
+    "icon": "img/phonics-cards/icon.png",
+    "shots": [
+      "img/phonics-cards/01-dashboard.jpg",
+      "img/phonics-cards/02-reader.jpg"
+    ]
+  },
+  "updated": "2026-10-16",
+  "hidden": false
+}

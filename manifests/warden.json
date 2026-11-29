@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "warden",
+  "name": "Warden",
+  "full_name": "Warden: Data governance catalog",
+  "section": "systems",
+  "track": "storage",
+  "order": 6,
+  "kind": "Data governance catalog",
+  "tagline": "Explainable grants, row filters, column masks, lineage impact",
+  "summary": "Data platforms need consistent discovery, ownership, permissions and lineage across teams. This Unity-Catalog-inspired governance service focuses on explainable policy evaluation rather than metadata CRUD.",
+  "status": "active",
+  "stack": [
+    "Python 3.11+",
+    "SQLite",
+    "csv",
+    "Lakehouse",
+    "Data governance"
+  ],
+  "highlights": [
+    "Every allow/deny decision is a list of explicit checks (USE_CATALOG, USE_SCHEMA, SELECT) naming the grant or ownership that satisfied it.",
+    "Two tenants reading the same table see only their own rows; card numbers are masked for everyone, emails only for non-PII readers, and projections are rebuilt so hidden columns never leak.",
+    "Lineage impact analysis redacts the names of assets you cannot see; if the audit store fails, reads fail closed."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "https://ravirs.github.io/warden/",
+    "demo": "",
+    "video": "",
+    "writeup": "",
+    "source": "https://github.com/ravirs/warden",
+    "support": "",
+    "privacy": ""
+  },
+  "repo": "ravirs/warden",
+  "source_visibility": "public",
+  "status_id": "12",
+  "external": true,
+  "imported_from": "project.json",
+  "images": {},
+  "hidden": false
+}

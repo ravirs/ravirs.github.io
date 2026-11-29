@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "nearline",
+  "name": "Nearline",
+  "full_name": "Nearline: HNSW vector index",
+  "section": "systems",
+  "track": "ai",
+  "order": 1,
+  "kind": "HNSW vector index",
+  "tagline": "HNSW-style vector search index from scratch, measured against exact search",
+  "summary": "Embedding search trades exact nearest-neighbour accuracy for speed. This is an HNSW-inspired multilayer proximity graph written from scratch and measured against exact brute force.",
+  "status": "active",
+  "stack": [
+    "Python 3.11+",
+    "NumPy",
+    "Vector search"
+  ],
+  "highlights": [
+    "The PRD's simple 'keep the closest neighbours' pruning reached 0.93-0.99 mean recall@10, but individual queries scored 0.0 - the graph had no bridge edges between clusters.",
+    "Adding the HNSW diversity heuristic fixed it: recall@10 of 1.0 at efSearch 64, at roughly 4x the build time.",
+    "Indexes persist as NPZ + JSON with allow_pickle=False; loading validates shapes, ids and every graph reference, and rejects pickled payloads."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "https://ravirs.github.io/nearline/",
+    "demo": "",
+    "video": "",
+    "writeup": "",
+    "source": "https://github.com/ravirs/nearline",
+    "support": "",
+    "privacy": ""
+  },
+  "repo": "ravirs/nearline",
+  "source_visibility": "public",
+  "status_id": "07",
+  "external": true,
+  "imported_from": "project.json",
+  "images": {},
+  "hidden": false
+}

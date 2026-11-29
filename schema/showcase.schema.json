@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ravirs.github.io/schema/showcase.schema.json",
+  "title": "showcase.json: one project's card on the profile hub",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "section",
+    "tagline",
+    "status"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "URL slug: the page is /work/<id>.html"
+    },
+    "name": {
+      "type": "string",
+      "description": "Short name for cards"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Name on the project page, e.g. the App Store name"
+    },
+    "section": {
+      "enum": [
+        "ios",
+        "systems",
+        "ai"
+      ]
+    },
+    "order": {
+      "type": "integer",
+      "description": "Position within the section"
+    },
+    "kind": {
+      "type": "string",
+      "description": "e.g. 'iPhone app', 'Web app \u00b7 hackathon build'"
+    },
+    "tagline": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "One sentence; cards read best under 160 characters"
+    },
+    "summary": {
+      "type": "string",
+      "description": "2-3 sentences for the project page"
+    },
+    "status": {
+      "enum": [
+        "live",
+        "review",
+        "active",
+        "prototype",
+        "learning",
+        "archived"
+      ],
+      "description": "iOS apps switch to 'On the App Store' automatically once links.app_store is set"
+    },
+    "status_note": {
+      "type": "string"
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stack": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Also drives the 'Skills, with evidence' table"
+    },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Concrete, checkable facts; the first shows on the card"
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "app_store": {
+          "type": "string",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "pattern": "^https://"
+            }
+          ]
+        },
+        "site": {
+          "type": "string",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "pattern": "^https://"
+            }
+          ]
+        },
+        "demo": {
+          "type": "string",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "pattern": "^https://"
+            }
+          ]
+        },
+        "video": {
+          "type": "string",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "pattern": "^https://"
+            }
+          ]
+        },
+        "writeup": {
+          "type": "string",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "pattern": "^https://"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "pattern": "^https://"
+            }
+          ]
+        },
+        "support": {
+          "type": "string",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "pattern": "^https://"
+            }
+          ]
+        },
+        "privacy": {
+          "type": "string",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "pattern": "^https://"
+            }
+          ]
+        }
+      }
+    },
+    "repo": {
+      "type": "string",
+      "pattern": "^$|^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"
+    },
+    "source_visibility": {
+      "enum": [
+        "public",
+        "private"
+      ],
+      "description": "private forbids links.source (it would 404)"
+    },
+    "images": {
+      "type": "object",
+      "properties": {
+        "icon": {
+          "type": "string"
+        },
+        "shots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Paths under the hub's static/ folder"
+    },
+    "metrics_from": {
+      "enum": [
+        "systems"
+      ],
+      "description": "Read aggregate figures from the systems status export (overview card)"
+    },
+    "subprojects_base": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "track": {"enum": ["storage", "ai", "distributed"], "description": "Systems area"},
+  "status_id": {"type": "string", "description": "Key into the systems status export, for per-card evidence chips"},
+  "external": {"type": "boolean", "description": "No hub page: the card links straight to links.site"},
+  "imported_from": {"const": "project.json", "description": "Card generated from the repo's own project.json"},
+  "hidden": {
+      "type": "boolean",
+      "description": "Keep the manifest but leave it off the site"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "reachy-readalong",
+  "name": "Reachy ReadAlong",
+  "full_name": "Reachy ReadAlong",
+  "section": "ai",
+  "order": 8,
+  "kind": "Robotics app",
+  "tagline": "A Reachy Mini robot reads text aloud with expressive head motion, controlled from a small Flask web panel.",
+  "summary": "A complete small robotics project: text-to-speech with natural pacing, head movements synchronised to the speech, and a web control panel to edit the text and run it.",
+  "status": "prototype",
+  "status_note": "",
+  "platforms": [
+    "Robot"
+  ],
+  "stack": [
+    "Python",
+    "Flask",
+    "Reachy Mini",
+    "Speech"
+  ],
+  "highlights": [
+    "Hardware and software together: speech timing drives motor commands."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "https://github.com/ravirs/reachy_readalong",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/reachy_readalong",
+  "source_visibility": "public",
+  "images": {},
+  "updated": "2026-01-22",
+  "hidden": false
+}

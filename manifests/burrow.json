@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "burrow",
+  "name": "Burrow",
+  "full_name": "Burrow: Container runtime in Go",
+  "section": "systems",
+  "track": "distributed",
+  "order": 3,
+  "kind": "Container runtime in Go",
+  "tagline": "Namespaces, pivot_root, cgroup v2 limits",
+  "summary": "Containers are ordinary processes with namespaces, cgroups and a different root filesystem - not lightweight VMs. This small Go runtime launches a trusted workload in new PID/mount/UTS/IPC/network namespaces with cgroup v2 limits, verified in a disposable Ubuntu VM.",
+  "status": "active",
+  "stack": [
+    "Go 1.22",
+    "golang.org/x/sys/unix",
+    "disposable Linux VM (Lima)",
+    "Go",
+    "Linux namespaces"
+  ],
+  "highlights": [
+    "The child blocks on a sync pipe until the parent has attached it to its cgroup, so limits apply from the first instruction; injected mount or cgroup failures exit 125 and the workload never runs.",
+    "On the first real run the runtime's own symlink-safe path resolver refused to start: the lab script had turned busybox into a symlink to itself.",
+    "Startup p95 was 12 ms on a busybox rootfs; a 16 MiB memory limit OOM-killed a fixture; 50 run/interrupt cycles left zero cgroups or processes behind."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "https://ravirs.github.io/burrow/",
+    "demo": "",
+    "video": "",
+    "writeup": "",
+    "source": "https://github.com/ravirs/burrow",
+    "support": "",
+    "privacy": ""
+  },
+  "repo": "ravirs/burrow",
+  "source_visibility": "public",
+  "status_id": "14",
+  "external": true,
+  "imported_from": "project.json",
+  "images": {},
+  "hidden": false
+}

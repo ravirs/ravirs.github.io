@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "speakbetter",
+  "name": "SpeakBetter",
+  "full_name": "SpeakBetter: Toastmasters companion",
+  "section": "ai",
+  "order": 6,
+  "kind": "Mobile app prototype",
+  "tagline": "A Toastmasters companion: record a speech, get filler, pace and pause feedback, track your Pathways projects and run club meetings.",
+  "summary": "A speaking-practice app written from a full PRD. An Expo (React Native) app talks to a FastAPI backend with routers for speech analysis, coaching, outlines, Pathways tracking and meeting roles; transcription uses Whisper and coaching uses an LLM when keys are configured.",
+  "status": "prototype",
+  "status_note": "",
+  "platforms": [
+    "iPhone",
+    "Android",
+    "Web"
+  ],
+  "stack": [
+    "Python",
+    "FastAPI",
+    "SQLAlchemy",
+    "React Native",
+    "Expo",
+    "TypeScript",
+    "OpenAI API",
+    "OpenAI Whisper",
+    "Speech"
+  ],
+  "highlights": [
+    "PRD-first: personas, success metrics (such as a 30% filler-rate reduction in 30 days) and an MVP scope, all in the repo.",
+    "Backend split into speech, coaching, outlines, Pathways, meeting and session routers, with a SQLAlchemy data layer.",
+    "Meeting companion mode: agenda builder and timers for each Toastmasters role."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "https://github.com/ravirs/speakbetter",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/speakbetter",
+  "source_visibility": "public",
+  "images": {},
+  "updated": "2026-05-15",
+  "hidden": false
+}

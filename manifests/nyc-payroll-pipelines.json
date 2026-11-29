@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "nyc-payroll-pipelines",
+  "name": "NYC payroll data pipelines",
+  "full_name": "Data integration pipelines for NYC payroll analytics",
+  "section": "systems",
+  "order": 2,
+  "kind": "Capstone project · Azure data pipeline",
+  "tagline": "End-to-end Azure ETL: raw payroll files into Data Lake Gen2, cleaned by Data Flows, loaded into Azure SQL and Synapse, orchestrated by Data Factory.",
+  "summary": "A batch pipeline over NYC payroll data (2020–2021), with step-by-step screenshots of the infrastructure, linked services, data flows and pipeline runs in the repo.",
+  "status": "learning",
+  "status_note": "Data engineering capstone",
+  "platforms": [
+    "Azure"
+  ],
+  "stack": [
+    "Azure Data Factory",
+    "Azure Data Lake Gen2",
+    "Azure SQL",
+    "Synapse",
+    "SQL"
+  ],
+  "highlights": [
+    "Data Flows aggregate and normalise payroll records before loading the warehouse.",
+    "Pipeline definitions, data flows and DDL are committed as code."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "https://github.com/ravirs/Data-Integration-Pipelines-for-NYC-Payroll-Data-Analytics",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/Data-Integration-Pipelines-for-NYC-Payroll-Data-Analytics",
+  "source_visibility": "public",
+  "images": {},
+  "updated": "2026-01-22",
+  "hidden": false
+}

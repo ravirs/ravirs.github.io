@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "tidelog",
+  "name": "Tidelog",
+  "full_name": "Tidelog: Kafka-style log broker",
+  "section": "systems",
+  "track": "storage",
+  "order": 2,
+  "kind": "Kafka-style log broker",
+  "tagline": "CRC'd records, offsets, generation-fenced consumer groups",
+  "summary": "Partitioned, durable logs decouple producers from consumers and let each consumer group replay at its own pace. This single-broker Kafka-like system makes durability, ordering, offsets, lag and duplicate delivery concrete.",
+  "status": "active",
+  "stack": [
+    "Python 3.11+",
+    "socketserver",
+    "SQLite",
+    "Kafka",
+    "WAL"
+  ],
+  "highlights": [
+    "A fault point crashes the broker halfway through writing a record; on restart the torn tail is truncated and all 39 acknowledged records are intact.",
+    "Flipping one byte in the middle of the log makes the broker refuse to start instead of silently dropping data.",
+    "A consumer that crashes after processing but before committing gets duplicates - and an idempotent sink keyed by (topic, partition, offset) absorbs them."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "https://ravirs.github.io/tidelog/",
+    "demo": "",
+    "video": "",
+    "writeup": "",
+    "source": "https://github.com/ravirs/tidelog",
+    "support": "",
+    "privacy": ""
+  },
+  "repo": "ravirs/tidelog",
+  "source_visibility": "public",
+  "status_id": "04",
+  "external": true,
+  "imported_from": "project.json",
+  "images": {},
+  "hidden": false
+}

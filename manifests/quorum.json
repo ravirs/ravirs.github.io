@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "quorum",
+  "name": "Quorum",
+  "full_name": "Quorum: Raft consensus simulator",
+  "section": "systems",
+  "track": "distributed",
+  "order": 1,
+  "kind": "Raft consensus simulator",
+  "tagline": "Deterministic Raft consensus simulator with fault injection and an always-on invariant checker",
+  "summary": "Replicated services must agree on an ordered log despite leader failures and network partitions. This is a deterministic Raft simulator with a fault-injecting network and an invariant checker that runs after every single event.",
+  "status": "active",
+  "stack": [
+    "Python 3.11+",
+    "standard library",
+    "virtual clock",
+    "Raft"
+  ],
+  "highlights": [
+    "140 randomized schedules of drops, duplicates, reordering, partitions and crashes produced zero safety violations, and every run converged after healing.",
+    "The benchmark first stalled: every client proposal started its own replication chain. Capping in-flight appends per follower (with heartbeats as recovery) fixed it - real Raft implementations batch and pipeline for the same reason.",
+    "The liveness test had to model client retries: a write accepted by a leader that is deposed before replicating is correctly discarded."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "https://ravirs.github.io/quorum/",
+    "demo": "",
+    "video": "",
+    "writeup": "",
+    "source": "https://github.com/ravirs/quorum",
+    "support": "",
+    "privacy": ""
+  },
+  "repo": "ravirs/quorum",
+  "source_visibility": "public",
+  "status_id": "10",
+  "external": true,
+  "imported_from": "project.json",
+  "images": {},
+  "hidden": false
+}

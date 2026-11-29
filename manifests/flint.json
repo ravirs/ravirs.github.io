@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "flint",
+  "name": "Flint",
+  "full_name": "Flint: Spark-style batch engine",
+  "section": "systems",
+  "track": "storage",
+  "order": 4,
+  "kind": "Spark-style batch engine",
+  "tagline": "Lazy lineage, stage planning, shuffles, broadcast and salted skew joins",
+  "summary": "Distributed batch engines pipeline narrow transformations and pay for wide ones with shuffles, skew and stragglers. This Spark-inspired engine has lazy lineage, stage planning, a process pool, hash shuffles and three join strategies.",
+  "status": "active",
+  "stack": [
+    "Python 3.11+",
+    "multiprocessing (spawn)",
+    "JSONL shuffle files",
+    "Spark"
+  ],
+  "highlights": [
+    "On an 80%-hot-key join, salting cut the largest task's input 2.5x while returning exactly the same rows as shuffle and broadcast joins.",
+    "Map-side combine shrank a word-count shuffle from 288 KB to 328 bytes.",
+    "Killing a worker after it wrote shuffle files triggers a retry with a new attempt id; the driver only accepts one winning attempt, so orphaned files never produce duplicates."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "https://ravirs.github.io/flint/",
+    "demo": "",
+    "video": "",
+    "writeup": "",
+    "source": "https://github.com/ravirs/flint",
+    "support": "",
+    "privacy": ""
+  },
+  "repo": "ravirs/flint",
+  "source_visibility": "public",
+  "status_id": "08",
+  "external": true,
+  "imported_from": "project.json",
+  "images": {},
+  "hidden": false
+}

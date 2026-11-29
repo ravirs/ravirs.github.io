@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "tradingagents-ui",
+  "name": "TradingAgents Streamlit UI",
+  "full_name": "TradingAgents Streamlit UI",
+  "section": "ai",
+  "order": 2,
+  "kind": "Multi-agent LLM app",
+  "tagline": "A Streamlit control room for the open-source TradingAgents framework: watch analyst, researcher, trader and risk agents debate a ticker.",
+  "summary": "An interactive UI, batch runner and data-vendor configuration on top of Tauric Research's open-source TradingAgents multi-agent framework (Apache-2.0). It visualises the agents' debate and writes a markdown research report per ticker. A research tool, not investment advice.",
+  "status": "prototype",
+  "status_note": "",
+  "platforms": [
+    "Web"
+  ],
+  "stack": [
+    "Python",
+    "Streamlit",
+    "LangChain",
+    "OpenAI API",
+    "Multi-agent"
+  ],
+  "highlights": [
+    "Shows each agent's analysis and the bull-versus-bear debate as it happens.",
+    "Batch runner that saves each analysis as a dated markdown report."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "https://github.com/ravirs/TradingAgentsStreamlitUI",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/TradingAgentsStreamlitUI",
+  "source_visibility": "public",
+  "images": {},
+  "updated": "2026-01-22",
+  "hidden": false
+}

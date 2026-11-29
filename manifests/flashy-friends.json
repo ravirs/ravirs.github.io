@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "flashy-friends",
+  "name": "Flashy Flashcards Friends",
+  "full_name": "Flashy Flashcards Friends",
+  "section": "ios",
+  "order": 5,
+  "kind": "iPhone app",
+  "tagline": "Flip, count and play: numbers, colours, shapes, letters, sight words and first maths, all read aloud.",
+  "summary": "A calm, untimed early-learning app for young children with friendly characters. It works offline and collects nothing.",
+  "status": "live",
+  "status_note": "Version 1.0, October 2026 · free · US App Store",
+  "platforms": [
+    "iPhone"
+  ],
+  "stack": [
+    "Swift",
+    "SwiftUI",
+    "AVFoundation",
+    "App Store"
+  ],
+  "highlights": [
+    "Numbers, colours, shapes, letters, sight words and first addition in one app.",
+    "No accounts, ads, analytics or network use."
+  ],
+  "links": {
+    "app_store": "https://apps.apple.com/us/app/flashy-flashcards-friends/id6823771710",
+    "site": "",
+    "support": "https://ravirs.github.io/flashy-friends/",
+    "privacy": "https://ravirs.github.io/flashy-friends/",
+    "source": "",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "",
+  "source_visibility": "private",
+  "images": {
+    "icon": "img/flashy-friends/icon.png",
+    "shots": [
+      "img/flashy-friends/01-home.jpg",
+      "img/flashy-friends/02-numbers-counting.jpg",
+      "img/flashy-friends/03-shapes.jpg"
+    ]
+  },
+  "updated": "2026-10-16",
+  "hidden": false
+}

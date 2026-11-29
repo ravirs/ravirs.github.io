@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "batchwise",
+  "name": "Batchwise",
+  "full_name": "Batchwise: LLM inference scheduler",
+  "section": "systems",
+  "track": "ai",
+  "order": 3,
+  "kind": "LLM inference scheduler",
+  "tagline": "LLM inference scheduler simulator: static vs continuous vs chunked-prefill batching",
+  "summary": "Model servers must share limited decode capacity among requests with different arrival times, prompt and output lengths. Static batches waste slots and short requests wait behind long prefills. This simulator makes the latency / throughput / fairness / memory-admission trade-off measurable without a GPU.",
+  "status": "active",
+  "stack": [
+    "Python 3.11+",
+    "standard library",
+    "LLM serving"
+  ],
+  "highlights": [
+    "Continuous batching cut makespan from 2,560 to 1,123 ticks at high load versus static cohorts; chunked prefill cut p95 time-to-first-token from 18.5 to 8 ticks at the same throughput.",
+    "A dynamic-reservation mode livelocked (the same request was preempted and re-admitted every tick) until admission was frozen after a memory stall - a nice example of why vLLM-style schedulers prioritise preempted work.",
+    "Every tick asserts capacity invariants (token budget, active sequences, block ownership), so any policy bug fails loudly instead of skewing results."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "https://ravirs.github.io/batchwise/",
+    "demo": "",
+    "video": "",
+    "writeup": "",
+    "source": "https://github.com/ravirs/batchwise",
+    "support": "",
+    "privacy": ""
+  },
+  "repo": "ravirs/batchwise",
+  "source_visibility": "public",
+  "status_id": "01",
+  "external": true,
+  "imported_from": "project.json",
+  "images": {},
+  "hidden": false
+}

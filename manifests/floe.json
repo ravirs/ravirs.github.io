@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "floe",
+  "name": "Floe",
+  "full_name": "Floe: Iceberg-style table format",
+  "section": "systems",
+  "track": "storage",
+  "order": 3,
+  "kind": "Iceberg-style table format",
+  "tagline": "Immutable Parquet, manifests, snapshots, time travel, compare-and-swap commits",
+  "summary": "File-based tables need atomic visibility across many immutable files, time travel, and safe concurrent writers. This is a small Iceberg-inspired format: Parquet data files, JSON manifests with column stats, immutable snapshot metadata, and a SQLite catalog that publishes each version with compare-and-swap.",
+  "status": "active",
+  "stack": [
+    "Python 3.11+",
+    "PyArrow",
+    "SQLite",
+    "Iceberg",
+    "Lakehouse"
+  ],
+  "highlights": [
+    "Two processes committing from the same base version: exactly one CAS wins; with rebase enabled the loser re-publishes its already-written files and no rows are lost.",
+    "A writer killed after writing data but before the CAS leaves only unreachable orphans - readers never see partial commits.",
+    "Partition + min/max pruning opened 95% fewer files on selective scans, and randomized tests prove pruning never drops a matching row."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "https://ravirs.github.io/floe/",
+    "demo": "",
+    "video": "",
+    "writeup": "",
+    "source": "https://github.com/ravirs/floe",
+    "support": "",
+    "privacy": ""
+  },
+  "repo": "ravirs/floe",
+  "source_visibility": "public",
+  "status_id": "03",
+  "external": true,
+  "imported_from": "project.json",
+  "images": {},
+  "hidden": false
+}

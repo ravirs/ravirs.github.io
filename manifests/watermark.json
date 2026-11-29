@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "watermark",
+  "name": "Watermark",
+  "full_name": "Watermark: Event-time stream processor",
+  "section": "systems",
+  "track": "storage",
+  "order": 5,
+  "kind": "Event-time stream processor",
+  "tagline": "Windows, watermarks, lateness, exactly-once checkpoints",
+  "summary": "Real event streams arrive late, out of order and sometimes twice. This engine separates event time from processing time with per-partition watermarks, windowed aggregation, lateness routing and checkpoints that commit atomically with the output.",
+  "status": "active",
+  "stack": [
+    "Python 3.11+",
+    "SQLite",
+    "Stream processing"
+  ],
+  "highlights": [
+    "After a simulated crash at seven different points, restore-and-replay produced results identical to an uninterrupted run and to a deliberately naive O(n²) reference oracle.",
+    "A silent partition blocks the global watermark until an idle marker excludes it - and a returning partition can never move the watermark backwards.",
+    "Raising the disorder bound from 5 s to 30 s dropped late events from 4.7% to 0% while peak window state grew 329 → 554."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "https://ravirs.github.io/watermark/",
+    "demo": "",
+    "video": "",
+    "writeup": "",
+    "source": "https://github.com/ravirs/watermark",
+    "support": "",
+    "privacy": ""
+  },
+  "repo": "ravirs/watermark",
+  "source_visibility": "public",
+  "status_id": "11",
+  "external": true,
+  "imported_from": "project.json",
+  "images": {},
+  "hidden": false
+}

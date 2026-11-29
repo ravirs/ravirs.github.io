@@ -1,0 +1,1159 @@
+{
+ "generated_at": "2026-11-28T20:36:42",
+ "kpis": {
+  "projects": 15,
+  "healthy": 15,
+  "p0_pass": 60,
+  "p0_total": 60,
+  "tests_passed": 115,
+  "tests_failed": 0,
+  "bench_met": 44,
+  "bench_total": 44,
+  "loc": 8766,
+  "loc_budget": 14050
+ },
+ "projects": {
+  "01": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910180.703275,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 633,
+   "loc_budget": 900,
+   "test_loc": 106,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:56:56+00:00",
+    "mode": "quick",
+    "headline": {
+     "high_makespan_static": 2560.5,
+     "high_makespan_continuous": 1123,
+     "high_makespan_chunked": 1123,
+     "high_ttft_p95_static": 1396,
+     "high_ttft_p95_continuous": 18.5,
+     "high_ttft_p95_chunked": 8
+    },
+    "targets": [
+     {
+      "name": "low load: >=10% shorter makespan or better TTFT vs static",
+      "target": "hypothesis",
+      "actual": "continuous makespan 3969.5 vs static 4016.5; ttft_p95 2.5 vs 129.5",
+      "met": true
+     },
+     {
+      "name": "medium load: >=10% shorter makespan or better TTFT vs static",
+      "target": "hypothesis",
+      "actual": "continuous makespan 2022 vs static 2538; ttft_p95 3 vs 590.5",
+      "met": true
+     },
+     {
+      "name": "high load: >=10% shorter makespan or better TTFT vs static",
+      "target": "hypothesis",
+      "actual": "continuous makespan 1123 vs static 2560.5; ttft_p95 18.5 vs 1396",
+      "met": true
+     }
+    ],
+    "runtime_s": 0.48,
+    "notes": "Units are simulated ticks/token-cost units; wall-clock only measures simulator overhead."
+   }
+  },
+  "02": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910180.649693,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 461,
+   "loc_budget": 850,
+   "test_loc": 140,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:56:59+00:00",
+    "mode": "quick",
+    "headline": {
+     "paged_admitted": 506,
+     "contiguous_admitted": 346.5,
+     "paged_mean_tail_waste_tokens": 7.3,
+     "contiguous_mean_waste_tokens": 839.03
+    },
+    "targets": [
+     {
+      "name": "paging admits more sequences than max-length contiguous reservation (same byte budget)",
+      "target": "> contiguous",
+      "actual": "506 vs 346",
+      "met": true
+     },
+     {
+      "name": "tail waste per unshared sequence < page_tokens",
+      "target": "< 16 tokens",
+      "actual": "max 15",
+      "met": true
+     }
+    ],
+    "runtime_s": 3.25,
+    "notes": null
+   }
+  },
+  "03": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910183.773767,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 639,
+   "loc_budget": 950,
+   "test_loc": 137,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:56:57+00:00",
+    "mode": "quick",
+    "headline": {
+     "full_scan_file_opens": 200,
+     "partition_scan_file_opens": 10,
+     "range_scan_file_opens": 20,
+     "compaction_reduction_x": 10.0
+    },
+    "targets": [
+     {
+      "name": "selective partition scan opens >=80% fewer files than full scan",
+      "target": ">= 80%",
+      "actual": "95%",
+      "met": true
+     },
+     {
+      "name": "min/max range pruning opens >=80% fewer files",
+      "target": ">= 80%",
+      "actual": "90%",
+      "met": true
+     },
+     {
+      "name": "compaction reduces partition file count >= 4x",
+      "target": ">= 4x",
+      "actual": "10.0x",
+      "met": true
+     },
+     {
+      "name": "pruned scans return exact row counts",
+      "target": "exact",
+      "actual": "all exact",
+      "met": true
+     }
+    ],
+    "runtime_s": 1.0,
+    "notes": "Warm OS page cache after first trial; local disk, not object storage."
+   }
+  },
+  "04": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910182.845524,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 641,
+   "loc_budget": 950,
+   "test_loc": 160,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:57:02+00:00",
+    "mode": "quick",
+    "headline": {
+     "fsync_records_per_s": 11509,
+     "batch_records_per_s": 118792,
+     "fsync_ack_p95_ms": 0.647
+    },
+    "targets": [
+     {
+      "name": "batch-durable mode >= 1,000 records/s on local SSD (provisional)",
+      "target": ">= 1000/s",
+      "actual": "min 21594/s",
+      "met": true
+     },
+     {
+      "name": "every produced record fetched back (no loss)",
+      "target": "fetched == produced",
+      "actual": "ok",
+      "met": true
+     }
+    ],
+    "runtime_s": 4.89,
+    "notes": "fsync-per-record and batch-durable are different durability contracts - never equivalent."
+   }
+  },
+  "05": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910185.2699819,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 706,
+   "loc_budget": 950,
+   "test_loc": 133,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:57:38+00:00",
+    "mode": "quick",
+    "headline": {
+     "durable_completion@20%": 1.0,
+     "baseline_completion@20%": 0.7533,
+     "durable_transition_p95_ms": 13.891
+    },
+    "targets": [
+     {
+      "name": "100% denial of disallowed fixture calls",
+      "target": "1.0",
+      "actual": "1.0",
+      "met": true
+     },
+     {
+      "name": "durable runtime completes every run (no lost runs) at 20% failures",
+      "target": "1.0",
+      "actual": "1.0",
+      "met": true
+     },
+     {
+      "name": "p95 local transition overhead < 20 ms (provisional)",
+      "target": "< 20 ms",
+      "actual": "13.891 ms",
+      "met": true
+     }
+    ],
+    "runtime_s": 39.26,
+    "notes": "Overhead excludes model latency (fake model) and tool latency (instant fixtures)."
+   }
+  },
+  "06": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910184.937719,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 512,
+   "loc_budget": 950,
+   "test_loc": 155,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:57:09+00:00",
+    "mode": "quick",
+    "headline": {
+     "probes_per_get_no_compaction": 0.518,
+     "probes_per_get_compaction": 0.515,
+     "write_amp_compaction": 3.279
+    },
+    "targets": [
+     {
+      "name": "compaction reduces run count on a read-heavy multi-run trace",
+      "target": "fewer runs",
+      "actual": "3 vs 12 runs",
+      "met": true
+     },
+     {
+      "name": "compaction reduces run probes per get",
+      "target": "fewer probes",
+      "actual": "0.515 vs 0.518",
+      "met": true
+     },
+     {
+      "name": "compaction increases write amplification (expected cost)",
+      "target": "higher WA",
+      "actual": "3.279 vs 2.085",
+      "met": true
+     },
+     {
+      "name": "Bloom filters cut run probes",
+      "target": "fewer probes",
+      "actual": "0.518 vs 1.854 without Bloom",
+      "met": true
+     }
+    ],
+    "runtime_s": 6.26,
+    "notes": null
+   }
+  },
+  "07": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910187.746131,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 416,
+   "loc_budget": 950,
+   "test_loc": 81,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:57:21+00:00",
+    "mode": "quick",
+    "headline": {
+     "best_recall@10": 1.0,
+     "best_config": "M=16 ef=16 diverse",
+     "simple_best_recall@10": 0.9885
+    },
+    "targets": [
+     {
+      "name": "recall@10 >= 0.90 on at least one seeded clustered workload",
+      "target": ">= 0.90",
+      "actual": "1.0 (M=16, ef=16, diverse)",
+      "met": true
+     },
+     {
+      "name": "simple-pruning MVP alone reaches recall >= 0.90",
+      "target": ">= 0.90",
+      "actual": "0.9885 (worst query 0.0)",
+      "met": true
+     }
+    ],
+    "runtime_s": 12.2,
+    "notes": "Uniform random 128-d data shows distance concentration: recall drops sharply."
+   }
+  },
+  "08": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910187.7943108,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 540,
+   "loc_budget": 950,
+   "test_loc": 86,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:57:24+00:00",
+    "mode": "quick",
+    "headline": {
+     "salting_max_task_reduction_x": 2.51,
+     "retry_overhead_s": -0.021
+    },
+    "targets": [
+     {
+      "name": "salting cuts the largest task input >= 2x on the hot-key fixture",
+      "target": ">= 2x",
+      "actual": "2.51x (25004 -> 9970)",
+      "met": true
+     },
+     {
+      "name": "exact output parity across all strategies",
+      "target": "all exact",
+      "actual": "all exact",
+      "met": true
+     },
+     {
+      "name": "many-to-many key explosion is not fixed by repartitioning",
+      "target": "same output",
+      "actual": "{4: 90000, 16: 90000}",
+      "met": true
+     }
+    ],
+    "runtime_s": 2.77,
+    "notes": null
+   }
+  },
+  "09": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910197.0108669,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 683,
+   "loc_budget": 950,
+   "test_loc": 137,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:57:30+00:00",
+    "mode": "quick",
+    "headline": {
+     "gateway_p95_ms@10": 0.102,
+     "upstream_p95_ms@10": 13.661,
+     "calls_per_s@10": 1163
+    },
+    "targets": [
+     {
+      "name": "p95 gateway-only overhead < 20 ms at 10 concurrent clients (provisional)",
+      "target": "< 20 ms",
+      "actual": "0.102 ms",
+      "met": true
+     },
+     {
+      "name": "100% denial of negative auth fixtures",
+      "target": "50/50",
+      "actual": "50/50",
+      "met": true
+     },
+     {
+      "name": "audit covers every invocation",
+      "target": "1.0",
+      "actual": "1.0",
+      "met": true
+     }
+    ],
+    "runtime_s": 5.19,
+    "notes": null
+   }
+  },
+  "10": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910347.9792159,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 514,
+   "loc_budget": 950,
+   "test_loc": 116,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:57:30+00:00",
+    "mode": "quick",
+    "headline": {
+     "commit_p95_ticks_steady": 15.5,
+     "failover_ticks_p50": 48.5,
+     "messages_per_entry_steady": 1.8250000000000002
+    },
+    "targets": [
+     {
+      "name": "zero safety violations across all seeds and fault schedules",
+      "target": "0",
+      "actual": "0",
+      "met": true
+     },
+     {
+      "name": "every scenario converges with a stable majority and bounded delays",
+      "target": "all",
+      "actual": "8/8",
+      "met": true
+     }
+    ],
+    "runtime_s": 0.08,
+    "notes": "Virtual ticks and message counts only; finite tests are not a formal proof."
+   }
+  },
+  "11": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910190.5458791,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 429,
+   "loc_budget": 950,
+   "test_loc": 81,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:57:54+00:00",
+    "mode": "quick",
+    "headline": {
+     "events_per_s": 53537,
+     "late_ratio_ooo30_disorder5": 0.0466,
+     "late_ratio_ooo30_disorder30": 0.0
+    },
+    "targets": [
+     {
+      "name": "state returns to zero at explicit EOF",
+      "target": "0",
+      "met": true,
+      "actual": "0"
+     },
+     {
+      "name": "recovery produces identical finalized results",
+      "target": "all parity",
+      "actual": "[True, True, True]",
+      "met": true
+     },
+     {
+      "name": "hypothesis: longer disorder/lateness -> fewer late drops, more state",
+      "target": "trade-off",
+      "actual": "late 0.0466 -> 0.0, state 329 -> 554",
+      "met": true
+     },
+     {
+      "name": "shorter checkpoint interval replays fewer records",
+      "target": "monotonic",
+      "actual": "[8004, 8004, 10004]",
+      "met": true
+     }
+    ],
+    "runtime_s": 24.31,
+    "notes": null
+   }
+  },
+  "12": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910191.001678,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 509,
+   "loc_budget": 950,
+   "test_loc": 107,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:57:39+00:00",
+    "mode": "quick",
+    "headline": {
+     "auth_p95_ms": 0.114,
+     "unindexed_auth_p95_ms": 0.139,
+     "sql_per_decision": 15.8
+    },
+    "targets": [
+     {
+      "name": "p95 authorization < 20 ms on local machine (provisional)",
+      "target": "< 20 ms",
+      "actual": "0.114 ms",
+      "met": true
+     },
+     {
+      "name": "100% deny on negative fixtures",
+      "target": "200/200",
+      "actual": "200/200",
+      "met": true
+     },
+     {
+      "name": "revocation effective on the next request",
+      "target": "allow -> deny",
+      "actual": "True -> False",
+      "met": true
+     },
+     {
+      "name": "lineage/grant indexes speed up impact queries (auth difference is noise at this scale)",
+      "target": "impact faster",
+      "actual": "auth 0.114 vs 0.139 ms; impact 4.16 vs 7.63 ms unindexed",
+      "met": true
+     }
+    ],
+    "runtime_s": 1.07,
+    "notes": null
+   }
+  },
+  "13": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910191.465785,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 404,
+   "loc_budget": 950,
+   "test_loc": 129,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:57:43+00:00",
+    "mode": "quick",
+    "headline": {
+     "tps_si_uniform": 48576,
+     "conflict_rate_hot": 0.019,
+     "fsync_commit_p95_us": 52.1
+    },
+    "targets": [
+     {
+      "name": "hot-key skew raises the write-write conflict rate (expected FCW behaviour)",
+      "target": "hot > uniform",
+      "actual": "0.019 vs 0.0005",
+      "met": true
+     },
+     {
+      "name": "coarse serializable aborts at least as often as SI on identical workloads",
+      "target": ">=",
+      "actual": "mean 0.0041 vs 0.0030",
+      "met": true
+     },
+     {
+      "name": "GC reclaims superseded versions after the workload",
+      "target": "> 0",
+      "actual": "314838",
+      "met": true
+     }
+    ],
+    "runtime_s": 3.91,
+    "notes": "No universal TPS target: fsync dominates durable commits. GIL limits thread scaling."
+   }
+  },
+  "14": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T05": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass"
+   },
+   "vm": {
+    "generated_at": "2026-11-29T03:50:45Z",
+    "kernel": "6.8.0-147-generic"
+   },
+   "verified_at": 1795924245.831469,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 998,
+   "loc_budget": 900,
+   "test_loc": 204,
+   "benchmark": {
+    "generated_at": "2026-11-29T03:50:57Z",
+    "mode": "vm",
+    "headline": {
+     "startup_p50_us": 8206,
+     "startup_p95_us": 10639,
+     "baseline_p50_us": 850,
+     "baseline_p95_us": 946
+    },
+    "targets": [
+     {
+      "name": "startup p95 < 250 ms for a prebuilt local rootfs (provisional)",
+      "target": "< 250000 us",
+      "actual": "10639 us",
+      "met": true
+     },
+     {
+      "name": "zero leftover cgroups after the run",
+      "target": "0",
+      "actual": "0",
+      "met": true
+     }
+    ],
+    "runtime_s": null,
+    "notes": null
+   }
+  },
+  "15": {
+   "health": "healthy",
+   "health_label": "All P0 requirements pass",
+   "p0_pass": 4,
+   "p0_total": 4,
+   "tests": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_status": {
+    "T01": "pass",
+    "T02": "pass",
+    "T03": "pass",
+    "T04": "pass",
+    "T05": "pass"
+   },
+   "vm": null,
+   "verified_at": 1795910192.201062,
+   "requirements": [
+    {
+     "id": "FR-01",
+     "status": "pass"
+    },
+    {
+     "id": "FR-02",
+     "status": "pass"
+    },
+    {
+     "id": "FR-03",
+     "status": "pass"
+    },
+    {
+     "id": "FR-04",
+     "status": "pass"
+    },
+    {
+     "id": "FR-05",
+     "status": "pass"
+    }
+   ],
+   "loc": 681,
+   "loc_budget": 950,
+   "test_loc": 121,
+   "benchmark": {
+    "generated_at": "2026-11-28T23:57:50+00:00",
+    "mode": "quick",
+    "headline": {
+     "edit_p95_ms@10K": 2.905,
+     "apply_p95_us@10K": 12.71,
+     "full_sync_bytes@10K": 723693
+    },
+    "targets": [
+     {
+      "name": "identical final text in every fully delivered run",
+      "target": "all converge",
+      "actual": "8/8",
+      "met": true
+     },
+     {
+      "name": "stretch: local edit + render p95 < 50 ms at 10K atoms",
+      "target": "< 50 ms",
+      "actual": "2.905 ms",
+      "met": true
+     },
+     {
+      "name": "tombstones grow sync size while visible text shrinks (50% deletes)",
+      "target": "observed",
+      "actual": "1000: 16% tombstones; 1000: 34% tombstones; 10000: 2% tombstones; 10000: 5% tombstones",
+      "met": true
+     }
+    ],
+    "runtime_s": 6.89,
+    "notes": "Full traversal per edit (cached visible index invalidated on change)."
+   }
+  }
+ }
+}

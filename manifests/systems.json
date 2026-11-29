@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "systems",
+  "name": "Systems from scratch",
+  "full_name": "Fifteen systems, built from scratch",
+  "section": "systems",
+  "order": 1,
+  "kind": "15 standalone repos",
+  "tagline": "Storage engines, Kafka-, Iceberg- and Spark-style systems, Raft, CRDTs, an MCP gateway and a Go container runtime, each in its own tested, benchmarked repo.",
+  "summary": "To understand the tools I use at work, I rebuilt fifteen of them in miniature. Each one started from a short product requirements doc (the problem, what must be true, the interface, the invariants, a test matrix and a benchmark hypothesis) and lives in its own public repo with a page that shows the architecture, the requirement-to-test table and the benchmark results.",
+  "status": "active",
+  "status_note": "Verified by my local test dashboard",
+  "platforms": [
+    "Python",
+    "Go"
+  ],
+  "stack": [
+    "Python",
+    "Go"
+  ],
+  "highlights": [
+    "Every P0 requirement maps to automated acceptance tests that prove it, and the tests include fault injection: crashes mid-write, torn records, network partitions and poisoned tool output.",
+    "Benchmarks are written as hypotheses before they run and reported as met or missed. Several first attempts failed in useful ways, such as a vector index scoring 0.0 recall on some queries until the HNSW diversity heuristic went in.",
+    "A local test dashboard runs every suite and exports the verified status these figures come from.",
+    "Built with Claude Code as an AI pair programmer; the requirements, design review and verification are mine."
+  ],
+  "metrics_from": "systems",
+  "links": {
+    "app_store": "",
+    "site": "",
+    "demo": "",
+    "video": "",
+    "writeup": "",
+    "source": "",
+    "support": "",
+    "privacy": ""
+  },
+  "repo": "",
+  "source_visibility": "public",
+  "images": {},
+  "updated": "2026-11-28",
+  "hidden": false
+}

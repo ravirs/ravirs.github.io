@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "speakcoach",
+  "name": "SpeakCoach AI",
+  "full_name": "SpeakCoach AI (Toastmasters practice)",
+  "section": "ai",
+  "order": 5,
+  "kind": "Speech feedback app",
+  "tagline": "Record a practice speech in the browser and get Toastmasters-style feedback on fillers, pace and structure.",
+  "summary": "A Streamlit app that records a speech, transcribes it with Whisper, measures delivery (fillers, pace, pauses) and asks GPT-4o for evaluator-style feedback, saving a report per speech.",
+  "status": "prototype",
+  "status_note": "",
+  "platforms": [
+    "Web"
+  ],
+  "stack": [
+    "Python",
+    "Streamlit",
+    "OpenAI API",
+    "OpenAI Whisper",
+    "Speech"
+  ],
+  "highlights": [
+    "Started from a written PRD, which is in the repo.",
+    "Scores content, delivery, vocal variety and language against the standard Toastmasters evaluation rubric, using the measured delivery metrics as evidence."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "https://github.com/ravirs/ToastmastersAI",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/ToastmastersAI",
+  "source_visibility": "public",
+  "images": {},
+  "updated": "2026-03-24",
+  "hidden": false
+}

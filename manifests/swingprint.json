@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "swingprint",
+  "name": "Swingprint",
+  "full_name": "Swingprint: Private Golf Swing Analyzer",
+  "section": "ios",
+  "order": 2,
+  "kind": "iPhone app",
+  "tagline": "Set the phone on a tripod and swing: it keeps every real shot, replays it in slow motion and marks your key positions.",
+  "summary": "Swingprint records golf swings and reviews them on the phone. It listens for the club striking the ball so practice swings are skipped, then shows slow-motion replay with key positions, angles and tempo. Video and audio stay on the device.",
+  "status": "live",
+  "status_note": "Version 1.0, November 2026 · free · listed as “SwingprintV2”",
+  "platforms": [
+    "iPhone"
+  ],
+  "stack": [
+    "Swift",
+    "SwiftUI",
+    "Vision",
+    "AVFoundation",
+    "App Store"
+  ],
+  "highlights": [
+    "Body-pose analysis with Apple Vision to find key swing positions, angles and tempo.",
+    "Audio impact detection keeps only real shots; high-frame-rate capture for sharp slow motion.",
+    "Started with a benchmark spike: a Mac command-line tool scores the analysis against hand-labelled clips before any UI was built."
+  ],
+  "links": {
+    "app_store": "https://apps.apple.com/us/app/swingprintv2/id6837568648",
+    "site": "",
+    "support": "https://ravirs.github.io/swingprint-support/",
+    "privacy": "https://ravirs.github.io/swingprint-support/#privacy",
+    "source": "",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "",
+  "source_visibility": "private",
+  "images": {
+    "icon": "img/swingprint/icon.png",
+    "shots": [
+      "img/swingprint/1-home.jpg",
+      "img/swingprint/2-review-top.jpg",
+      "img/swingprint/3-review-impact.jpg"
+    ]
+  },
+  "updated": "2026-11-21",
+  "hidden": false
+}

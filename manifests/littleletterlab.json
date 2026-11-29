@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "littleletterlab",
+  "name": "Little Letter Lab",
+  "full_name": "Little Letter Lab",
+  "section": "ios",
+  "order": 4,
+  "kind": "iPad & iPhone app",
+  "tagline": "Handwriting practice for young children: watch, trace, then write every letter and number, now with cursive.",
+  "summary": "Little Letter Lab teaches capitals, lowercase letters and numbers through a watch, trace, write sequence with Apple Pencil or a finger. Version 1.1 adds all 52 cursive letters, joins and first words. It works fully offline.",
+  "status": "review",
+  "status_note": "Version 1.1 (cursive) prepared",
+  "platforms": [
+    "iPad",
+    "iPhone"
+  ],
+  "stack": [
+    "Swift",
+    "SwiftUI",
+    "PencilKit",
+    "App Store"
+  ],
+  "highlights": [
+    "62 original letter templates with stroke order, direction and spoken cues, plus 52 cursive letters and 24 join lessons.",
+    "Stroke checking with an adjustable difficulty, and a pencil-only mode so a resting palm doesn't draw.",
+    "Offline, with no ads, accounts or data collection; a grown-ups gate keeps settings away from small hands."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "https://ravirs.github.io/littleletterlab/",
+    "privacy": "https://ravirs.github.io/littleletterlab/privacy.html",
+    "source": "",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "",
+  "source_visibility": "private",
+  "images": {
+    "icon": "img/littleletterlab/icon.png",
+    "shots": [
+      "img/littleletterlab/01-home.jpg",
+      "img/littleletterlab/04-print-trace.jpg",
+      "img/littleletterlab/06-cursive-trace.jpg"
+    ]
+  },
+  "updated": "2026-11-20",
+  "hidden": false
+}

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "bellwood",
+  "name": "Bellwood",
+  "full_name": "Bellwood: Meditation Timer",
+  "section": "ios",
+  "order": 3,
+  "kind": "iPhone app",
+  "tagline": "A quiet meditation timer: choose how long to sit, begin with a bell, and sit in silence until the bell sounds again.",
+  "summary": "Bellwood is a calm, dependable timer for silent meditation, including a dedicated Vipassana sitting mode. It keeps accurate time with the screen locked, and your history stays on your iPhone.",
+  "status": "review",
+  "status_note": "Submitted to the App Store, November 2026",
+  "platforms": [
+    "iPhone"
+  ],
+  "stack": [
+    "Swift",
+    "SwiftUI",
+    "AVFoundation",
+    "App Store"
+  ],
+  "highlights": [
+    "Five original synthesised bells with separate start and end bells.",
+    "Accurate timing with the screen locked; nothing ends a sitting by accident.",
+    "No account, ads, analytics or tracking."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "https://ravirs.github.io/bellwood-site/",
+    "support": "https://ravirs.github.io/bellwood-site/support.html",
+    "privacy": "https://ravirs.github.io/bellwood-site/privacy.html",
+    "source": "",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "",
+  "source_visibility": "private",
+  "images": {
+    "icon": "img/bellwood/icon.png",
+    "shots": [
+      "img/bellwood/1-practice.jpg",
+      "img/bellwood/2-sitting.jpg",
+      "img/bellwood/3-history.jpg"
+    ]
+  },
+  "updated": "2026-11-21",
+  "hidden": false
+}

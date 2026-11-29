@@ -1,0 +1,38 @@
+# Builds the hub and deploys it to GitHub Pages.
+# Needs: repo Settings → Pages → Source = "GitHub Actions" (a settings change: do it yourself, or ask Claude to after you approve).
+name: Build and deploy the profile hub
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays: pick up project showcase.json files and the systems status export
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y fonts-dejavu-core && pip install pillow   # optional: social preview images
+      - run: python build.py --fetch
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

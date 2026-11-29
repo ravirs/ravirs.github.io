@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "pptllm",
+  "name": "Template-driven deck generator",
+  "full_name": "pptllm: template-driven LLM PowerPoint generator",
+  "section": "ai",
+  "order": 7,
+  "kind": "LLM app",
+  "tagline": "Upload your own PowerPoint template; an LLM fills its real layouts and placeholders through structured outputs, then you refine slides by chat.",
+  "summary": "Instead of drawing free-form slides, the app profiles the template's layouts and placeholders and asks the model for a strictly validated JSON deck that python-pptx renders, so the output stays on brand. Chat edits keep a version history.",
+  "status": "prototype",
+  "status_note": "",
+  "platforms": [
+    "Web"
+  ],
+  "stack": [
+    "Python",
+    "Streamlit",
+    "OpenAI API",
+    "Structured outputs",
+    "python-pptx"
+  ],
+  "highlights": [
+    "Template profiling extracts every layout and placeholder automatically.",
+    "Schema-validated generation keeps content inside the template's slots."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "https://github.com/ravirs/pptllm",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/pptllm",
+  "source_visibility": "public",
+  "images": {},
+  "updated": "2026-02-26",
+  "hidden": false
+}

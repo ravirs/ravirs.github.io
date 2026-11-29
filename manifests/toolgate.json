@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "toolgate",
+  "name": "Toolgate",
+  "full_name": "Toolgate: MCP gateway",
+  "section": "systems",
+  "track": "ai",
+  "order": 5,
+  "kind": "MCP gateway",
+  "tagline": "Curated tools, signed identity, tenant policy, approvals, audit",
+  "summary": "Enterprise agents need one place to discover, authorize and audit tools across many providers. This Model Context Protocol gateway, built on the official MCP SDK, exposes a curated namespaced tool set behind signed identities and tenant policies.",
+  "status": "active",
+  "stack": [
+    "Python 3.11+",
+    "asyncio",
+    "mcp SDK 1.25 (protocol 2025-11-25)",
+    "PyJWT",
+    "jsonschema",
+    "MCP"
+  ],
+  "highlights": [
+    "Hidden and cross-tenant tools return exactly the same error as non-existent ones, so tool names cannot be probed.",
+    "Approvals bind principal + tenant + tool + argument digest and are single-use; changing one argument after approval is denied.",
+    "Gateway overhead was 0.07 ms p95 at 10 concurrent clients, and 50/50 negative-auth calls were denied and audited."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "https://ravirs.github.io/toolgate/",
+    "demo": "",
+    "video": "",
+    "writeup": "",
+    "source": "https://github.com/ravirs/toolgate",
+    "support": "",
+    "privacy": ""
+  },
+  "repo": "ravirs/toolgate",
+  "source_visibility": "public",
+  "status_id": "09",
+  "external": true,
+  "imported_from": "project.json",
+  "images": {},
+  "hidden": false
+}

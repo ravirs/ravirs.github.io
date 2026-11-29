@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "vlm-sam3-explorer",
+  "name": "VLM + SAM 3 explorer",
+  "full_name": "Concept segmentation explorer (VLM + SAM 3)",
+  "section": "ai",
+  "order": 4,
+  "kind": "Computer vision tool",
+  "tagline": "A small vision-language model names what's in an image, then SAM 3 segments each concept, with measurements, in a Streamlit app.",
+  "summary": "Moondream2 describes the image, the pipeline turns that into text concepts, and Meta's Segment Anything Model 3 segments them. Patched to run on Apple silicon without CUDA-only dependencies. The repo includes Meta's SAM 3 code under its own license.",
+  "status": "prototype",
+  "status_note": "",
+  "platforms": [
+    "Mac",
+    "Web"
+  ],
+  "stack": [
+    "Python",
+    "PyTorch",
+    "Streamlit",
+    "SAM 3",
+    "VLM",
+    "Vision"
+  ],
+  "highlights": [
+    "Text-prompted concept segmentation chained from a VLM's description.",
+    "Runs locally on a Mac after working around triton and decord."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "https://github.com/ravirs/vlm-sam3-explorer",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/vlm-sam3-explorer",
+  "source_visibility": "public",
+  "images": {},
+  "updated": "2025-12-06",
+  "hidden": false
+}

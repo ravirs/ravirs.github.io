@@ -1,0 +1,248 @@
+{
+  "site": {
+    "name": "Ravindra Sawant",
+    "short": "Ravi Sawant",
+    "role": "Senior software & data engineer",
+    "headline": "I build data platforms and AI tools, ship small iPhone apps, and rebuild the systems underneath from scratch to understand them.",
+    "lede": "Six privacy-first iPhone apps, fifteen tested systems prototypes (storage engines, Kafka-, Iceberg- and Spark-style data systems, Raft, CRDTs, an MCP gateway and a Go container runtime), and a set of AI agent, computer-vision and quant research tools.",
+    "base_url": "https://ravirs.github.io",
+    "custom_domain": "",
+    "github_user": "ravirs",
+    "github": "https://github.com/ravirs",
+    "linkedin": "https://www.linkedin.com/in/ravindra-sawant-7164193/",
+    "email": "",
+    "location": "",
+    "open_to": "Open to data platform, backend and applied-AI engineering roles.",
+    "ai_note": "Many of these projects were built with AI pair programmers, mostly Claude Code. The product decisions, architecture, review and verification are mine: I write the requirements, read the code, run the tests and break things on purpose."
+  },
+  "sections": [
+    {
+      "key": "ios",
+      "title": "iPhone apps",
+      "blurb": "Small, private, offline-first apps. No accounts, ads or tracking: everything stays on the device.",
+      "color": "blue"
+    },
+    {
+      "key": "systems",
+      "title": "Systems & data engineering",
+      "blurb": "Fifteen systems I rebuilt from scratch to understand data and AI infrastructure from the inside. Each is its own repo with a page, tests traced to requirements, and benchmarks.",
+      "color": "aqua",
+      "tracks": [
+        {
+          "key": "storage",
+          "title": "Storage & data systems",
+          "blurb": "How data is stored, logged, laid out as tables, processed in batches and streams, and governed."
+        },
+        {
+          "key": "ai",
+          "title": "AI infrastructure",
+          "blurb": "The machinery under LLM apps: vector search, KV-cache paging, batching, durable agents and an MCP gateway."
+        },
+        {
+          "key": "distributed",
+          "title": "Distributed systems",
+          "blurb": "Agreement, convergence and isolation: Raft, a CRDT editor and a container runtime in Go."
+        }
+      ],
+      "rest_title": "Cloud data pipelines"
+    },
+    {
+      "key": "ai",
+      "title": "AI agents, vision & quant tools",
+      "blurb": "Multi-agent LLM apps, real-time voice coaching, computer vision and strategy backtesting.",
+      "color": "orange"
+    }
+  ],
+  "featured": [
+    "systems",
+    "clearspoke",
+    "interviewace"
+  ],
+  "stats": [
+    {
+      "value": "count:ios",
+      "label": "iPhone apps built for the App Store"
+    },
+    {
+      "value": "systems:projects",
+      "label": "systems built from scratch"
+    },
+    {
+      "value": "systems:tests_passed",
+      "label": "acceptance tests passing in those systems"
+    },
+    {
+      "value": "systems:bench",
+      "label": "benchmark targets met"
+    }
+  ],
+  "systems_status": {
+    "snapshot": "data/systems-status.json",
+    "url": "",
+    "note": "Refresh with: python3 build.py --systems-status ~/claude15Impprjs/site/data/status.json"
+  },
+  "skills": [
+    {
+      "group": "Data & distributed systems",
+      "items": [
+        {
+          "label": "Storage engines: LSM trees, MVCC, write-ahead logs",
+          "tags": [
+            "LSM tree",
+            "MVCC",
+            "WAL"
+          ]
+        },
+        {
+          "label": "Streaming & lakehouse: Kafka-, Iceberg-, Spark-style systems",
+          "tags": [
+            "Kafka",
+            "Iceberg",
+            "Spark",
+            "Stream processing",
+            "Lakehouse"
+          ]
+        },
+        {
+          "label": "Data governance: grants, row filters, column masks, lineage",
+          "tags": [
+            "Data governance"
+          ]
+        },
+        {
+          "label": "Consensus & replication: Raft, CRDTs",
+          "tags": [
+            "Raft",
+            "CRDT"
+          ]
+        },
+        {
+          "label": "Cloud ETL: Azure Data Factory, Data Lake Gen2, Synapse",
+          "tags": [
+            "Azure Data Factory",
+            "Synapse",
+            "Azure SQL"
+          ]
+        },
+        {
+          "label": "Containers & Linux internals (Go)",
+          "tags": [
+            "Go",
+            "Linux namespaces"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "AI engineering",
+      "items": [
+        {
+          "label": "Agent runtimes, tool use and MCP",
+          "tags": [
+            "Agent runtime",
+            "MCP",
+            "Google ADK",
+            "Multi-agent"
+          ]
+        },
+        {
+          "label": "LLM serving: batching, paged KV cache, vector search",
+          "tags": [
+            "LLM serving",
+            "Vector search"
+          ]
+        },
+        {
+          "label": "Real-time voice and speech analysis",
+          "tags": [
+            "Gemini Live API",
+            "Speech",
+            "OpenAI Whisper"
+          ]
+        },
+        {
+          "label": "Computer vision: pose estimation, segmentation",
+          "tags": [
+            "Vision",
+            "SAM 3",
+            "VLM"
+          ]
+        },
+        {
+          "label": "Structured outputs and LLM app building",
+          "tags": [
+            "OpenAI API",
+            "LangChain",
+            "Structured outputs"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Apps & product",
+      "items": [
+        {
+          "label": "Swift, SwiftUI and SwiftData",
+          "tags": [
+            "SwiftUI",
+            "SwiftData"
+          ]
+        },
+        {
+          "label": "On-device audio, speech and ML on iOS",
+          "tags": [
+            "AVFoundation",
+            "Speech",
+            "Accelerate",
+            "Foundation Models",
+            "PencilKit",
+            "Vision"
+          ]
+        },
+        {
+          "label": "Python web apps: FastAPI, Streamlit, Flask",
+          "tags": [
+            "FastAPI",
+            "Streamlit",
+            "Flask"
+          ]
+        },
+        {
+          "label": "Web front ends: Next.js, TypeScript",
+          "tags": [
+            "Next.js",
+            "TypeScript"
+          ]
+        },
+        {
+          "label": "Shipping: App Store releases, privacy labels, support sites",
+          "tags": [
+            "App Store"
+          ]
+        }
+      ]
+    }
+  ],
+  "readme": {
+    "repo": "ravirs/ravirs",
+    "intro": "I build data platforms by day. I also ship small, private iPhone apps, build AI agent and vision tools, and study distributed systems by rebuilding them from scratch: storage engines, a Kafka, an Iceberg, a Spark, Raft, CRDTs and a container runtime, each tested and benchmarked.",
+    "tech": [
+      "Python",
+      "Java",
+      "Go",
+      "Swift / SwiftUI",
+      "SQL",
+      "Spark",
+      "Kafka",
+      "Azure Data Factory",
+      "Synapse",
+      "FastAPI",
+      "Streamlit",
+      "Next.js",
+      "LLM agents",
+      "MCP",
+      "Gemini Live API",
+      "Docker"
+    ]
+  }
+}

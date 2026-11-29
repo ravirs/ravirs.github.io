@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "interviewace",
+  "name": "InterviewAce",
+  "full_name": "InterviewAce: AI interview coach",
+  "section": "ai",
+  "order": 1,
+  "kind": "Web app · hackathon build",
+  "tagline": "Real-time mock interviews by voice, with webcam body-language notes and a four-part scorecard at the end.",
+  "summary": "Built for the Gemini Live Agent Challenge 2026. A Next.js interview room streams audio and video over a WebSocket to a FastAPI backend, where a Google ADK agent on the Gemini Live API runs the interview and calls tools for questions, observations and scoring.",
+  "status": "prototype",
+  "status_note": "Gemini Live Agent Challenge 2026",
+  "platforms": [
+    "Web"
+  ],
+  "stack": [
+    "Gemini Live API",
+    "Google ADK",
+    "FastAPI",
+    "Next.js",
+    "TypeScript",
+    "Cloud Run",
+    "Firestore",
+    "Speech"
+  ],
+  "highlights": [
+    "Natural voice conversation with barge-in, so you can interrupt the interviewer.",
+    "Agent tools: question bank, body-language observation log, scorecard and session save.",
+    "Scorecard across communication, body language, content and confidence, with specific tips."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "https://github.com/ravirs/AIInterviewCoach",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/AIInterviewCoach",
+  "source_visibility": "public",
+  "images": {},
+  "updated": "2026-03-12",
+  "hidden": false
+}

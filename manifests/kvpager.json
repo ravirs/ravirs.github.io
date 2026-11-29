@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "kvpager",
+  "name": "KVPager",
+  "full_name": "KVPager: Paged KV cache",
+  "section": "systems",
+  "track": "ai",
+  "order": 2,
+  "kind": "Paged KV cache",
+  "tagline": "Paged KV cache with copy-on-write forks and prefix reuse (PagedAttention-style)",
+  "summary": "Autoregressive decoding keeps reading the key/value tensors of every previous token. Contiguous per-sequence allocation over-reserves memory; fixed-size pages with a logical-to-physical table (the idea behind vLLM's PagedAttention) let sequences grow incrementally and share prefixes.",
+  "status": "active",
+  "stack": [
+    "Python 3.11+",
+    "NumPy",
+    "LLM serving"
+  ],
+  "highlights": [
+    "Under the same byte budget, paging admitted 506 sequences versus 346 for max-length contiguous reservation, with tail waste always below one page.",
+    "Copy-on-write only triggers when a forked sequence writes into a shared, partially filled page - full pages stay shared.",
+    "All appends are planned and reserved up front, so an out-of-memory error leaves lengths, page tables and refcounts byte-for-byte unchanged."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "https://ravirs.github.io/kvpager/",
+    "demo": "",
+    "video": "",
+    "writeup": "",
+    "source": "https://github.com/ravirs/kvpager",
+    "support": "",
+    "privacy": ""
+  },
+  "repo": "ravirs/kvpager",
+  "source_visibility": "public",
+  "status_id": "02",
+  "external": true,
+  "imported_from": "project.json",
+  "images": {},
+  "hidden": false
+}

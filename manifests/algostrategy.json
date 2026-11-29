@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "algostrategy",
+  "name": "AlgoStrategy backtester",
+  "full_name": "AlgoStrategy: seven rule-based strategies, backtested",
+  "section": "ai",
+  "order": 3,
+  "kind": "Quant research tool",
+  "tagline": "Backtests seven rule-based trading strategies on two decades of daily data and compares return with drawdown in a Streamlit dashboard.",
+  "summary": "Trend-following, momentum, mean-reversion and seasonal rules run against free Yahoo Finance data and are compared on CAGR, maximum drawdown, Sharpe ratio and time in the market. Backtests only, not investment advice.",
+  "status": "active",
+  "status_note": "",
+  "platforms": [
+    "Web"
+  ],
+  "stack": [
+    "Python",
+    "pandas",
+    "Streamlit",
+    "yfinance"
+  ],
+  "highlights": [
+    "From a 200-day moving-average rule to RSI(2) mean reversion and “Turnaround Tuesday”.",
+    "The useful lesson was drawdown, not return: in this backtest the 200-day rule cut buy-and-hold's 55% maximum drawdown to about 21%, at a lower annual return."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "https://github.com/ravirs/Algostrategy0212",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/Algostrategy0212",
+  "source_visibility": "public",
+  "images": {},
+  "updated": "2026-03-12",
+  "hidden": false
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "quant-strategies-hub",
+  "name": "QuantStrategies Hub",
+  "full_name": "QuantStrategies Hub",
+  "section": "ai",
+  "order": 10,
+  "kind": "Web app prototype",
+  "tagline": "A strategy showcase with a page per trading strategy, a community ideas board and sign-in, built on Next.js and Firebase.",
+  "summary": "An early prototype from Firebase Studio: strategy pages with performance charts, an ideas board where signed-in users post, upvote and comment (Firestore), and Firebase authentication. Market data is still mocked. Not investment advice.",
+  "status": "prototype",
+  "status_note": "",
+  "platforms": [
+    "Web"
+  ],
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "Firebase",
+    "Firestore",
+    "Genkit"
+  ],
+  "highlights": [
+    "Real-time ideas board on Firestore with upvotes and comments.",
+    "Strategy pages built around a data service that's ready for a real market-data API."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "https://github.com/ravirs/QuantStrategiesHub",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/QuantStrategiesHub",
+  "source_visibility": "public",
+  "images": {},
+  "updated": "2025-04-27",
+  "hidden": false
+}

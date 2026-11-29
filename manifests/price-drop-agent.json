@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "price-drop-agent",
+  "name": "Receipt price-drop agent",
+  "full_name": "Receipt price-drop agent",
+  "section": "ai",
+  "order": 9,
+  "kind": "Agent service",
+  "tagline": "Send a photo of a receipt over WhatsApp; a vision agent reads the items and a daily job checks for price drops you could claim.",
+  "summary": "A FastAPI webhook receives WhatsApp messages through Twilio, a Gemini vision agent extracts the receipt's items and prices, Supabase stores them, and a scheduled job compares current prices and messages you when one drops.",
+  "status": "prototype",
+  "status_note": "",
+  "platforms": [
+    "Web"
+  ],
+  "stack": [
+    "Python",
+    "FastAPI",
+    "Gemini API",
+    "Twilio",
+    "Supabase",
+    "Vision"
+  ],
+  "highlights": [
+    "End-to-end agent: chat interface, vision extraction, storage and a scheduled check, deployable to Render.",
+    "Tests cover extraction, the pipeline and the scraper separately."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "https://github.com/ravirs/costco-bot-agent",
+    "demo": "",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/costco-bot-agent",
+  "source_visibility": "public",
+  "images": {},
+  "updated": "2026-03-04",
+  "hidden": false
+}

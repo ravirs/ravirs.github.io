@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "strata",
+  "name": "Strata",
+  "full_name": "Strata: LSM-tree key-value engine",
+  "section": "systems",
+  "track": "storage",
+  "order": 1,
+  "kind": "LSM-tree key-value engine",
+  "tagline": "WAL, SSTables with Bloom filters, atomic manifest, compaction",
+  "summary": "Storage engines must absorb random writes without rewriting sorted structures on every operation. This log-structured merge tree has a checksummed write-ahead log, a MemTable, immutable SSTables with sparse indexes and Bloom filters, an atomic manifest, and size-tiered compaction.",
+  "status": "active",
+  "stack": [
+    "Python 3.11+",
+    "standard library",
+    "LSM tree",
+    "WAL"
+  ],
+  "highlights": [
+    "10,000 randomized put/get/delete operations match a Python dict across flushes, compactions and restarts.",
+    "Process kills at four points (after WAL fsync, mid-SSTable write, before and after manifest publish) all recover the acknowledged prefix.",
+    "Bloom filters cut run probes per lookup from 1.85 to 0.52; compaction reduced run count 12 → 3 at the expected cost of higher write amplification."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "https://ravirs.github.io/strata/",
+    "demo": "",
+    "video": "",
+    "writeup": "",
+    "source": "https://github.com/ravirs/strata",
+    "support": "",
+    "privacy": ""
+  },
+  "repo": "ravirs/strata",
+  "source_visibility": "public",
+  "status_id": "06",
+  "external": true,
+  "imported_from": "project.json",
+  "images": {},
+  "hidden": false
+}
