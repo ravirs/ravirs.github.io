@@ -1,6 +1,6 @@
 # Hi, I'm Ravindra
 
-**Senior software & data engineer.** I build data platforms by day. I also ship small, private iPhone apps, build AI agent and vision tools, and study distributed systems by rebuilding them from scratch: storage engines, a Kafka, an Iceberg, a Spark, Raft, CRDTs and a container runtime, each tested and benchmarked.
+**Software architect.** I design data platforms by day. To understand the engines underneath, I rebuild them from scratch: storage engines, a Kafka, an Iceberg, a Spark, Raft, CRDTs and a container runtime, each tested and benchmarked. I also ship small, private iPhone apps and build AI agent and vision tools.
 
 🌐 **[ravirs.github.io](https://ravirs.github.io)**: everything in one place · 💼 [LinkedIn](https://www.linkedin.com/in/ravindra-sawant-7164193/)
 
@@ -49,7 +49,5 @@ Private, offline-first, no accounts or tracking.
 ## How I work
 
 Requirements first, tests that trace back to them, and benchmarks reported as met *or missed*. Many of these projects were built with AI pair programmers, mostly Claude Code. The product decisions, architecture, review and verification are mine: I write the requirements, read the code, run the tests and break things on purpose.
-
-*Open to data platform, backend and applied-AI engineering roles.*
 
 <sub>Generated from the same manifests as [ravirs.github.io](https://ravirs.github.io).</sub>

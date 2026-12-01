@@ -2,9 +2,9 @@
   "site": {
     "name": "Ravindra Sawant",
     "short": "Ravi Sawant",
-    "role": "Senior software & data engineer",
-    "headline": "I build data platforms and AI tools, ship small iPhone apps, and rebuild the systems underneath from scratch to understand them.",
-    "lede": "Six privacy-first iPhone apps, fifteen tested systems prototypes (storage engines, Kafka-, Iceberg- and Spark-style data systems, Raft, CRDTs, an MCP gateway and a Go container runtime), and a set of AI agent, computer-vision and quant research tools.",
+    "role": "Software architect",
+    "headline": "I design data platforms and lakehouses, and rebuild the engines underneath from scratch to understand them.",
+    "lede": "Fifteen tested systems prototypes (storage engines, Kafka-, Iceberg- and Spark-style data systems, Raft, CRDTs, an MCP gateway and a Go container runtime), six privacy-first iPhone apps, and a set of AI agent, computer-vision and quant research tools.",
     "base_url": "https://ravirs.github.io",
     "custom_domain": "",
     "github_user": "ravirs",
@@ -12,16 +12,10 @@
     "linkedin": "https://www.linkedin.com/in/ravindra-sawant-7164193/",
     "email": "",
     "location": "",
-    "open_to": "Open to data platform, backend and applied-AI engineering roles.",
+    "open_to": "",
     "ai_note": "Many of these projects were built with AI pair programmers, mostly Claude Code. The product decisions, architecture, review and verification are mine: I write the requirements, read the code, run the tests and break things on purpose."
   },
   "sections": [
-    {
-      "key": "ios",
-      "title": "iPhone apps",
-      "blurb": "Small, private, offline-first apps. No accounts, ads or tracking: everything stays on the device.",
-      "color": "blue"
-    },
     {
       "key": "systems",
       "title": "Systems & data engineering",
@@ -47,6 +41,12 @@
       "rest_title": "Cloud data pipelines"
     },
     {
+      "key": "ios",
+      "title": "iPhone apps",
+      "blurb": "Small, private, offline-first apps. No accounts, ads or tracking: everything stays on the device.",
+      "color": "blue"
+    },
+    {
       "key": "ai",
       "title": "AI agents, vision & quant tools",
       "blurb": "Multi-agent LLM apps, real-time voice coaching, computer vision and strategy backtesting.",
@@ -60,10 +60,6 @@
   ],
   "stats": [
     {
-      "value": "count:ios",
-      "label": "iPhone apps built for the App Store"
-    },
-    {
       "value": "systems:projects",
       "label": "systems built from scratch"
     },
@@ -74,6 +70,10 @@
     {
       "value": "systems:bench",
       "label": "benchmark targets met"
+    },
+    {
+      "value": "count:ios",
+      "label": "iPhone apps built for the App Store"
     }
   ],
   "systems_status": {
@@ -225,7 +225,7 @@
   ],
   "readme": {
     "repo": "ravirs/ravirs",
-    "intro": "I build data platforms by day. I also ship small, private iPhone apps, build AI agent and vision tools, and study distributed systems by rebuilding them from scratch: storage engines, a Kafka, an Iceberg, a Spark, Raft, CRDTs and a container runtime, each tested and benchmarked.",
+    "intro": "I design data platforms by day. To understand the engines underneath, I rebuild them from scratch: storage engines, a Kafka, an Iceberg, a Spark, Raft, CRDTs and a container runtime, each tested and benchmarked. I also ship small, private iPhone apps and build AI agent and vision tools.",
     "tech": [
       "Python",
       "Java",

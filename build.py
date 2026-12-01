@@ -768,7 +768,7 @@ def profile_readme(cfg: dict, manifests: list[dict], systems: dict) -> str:
     lines += ["", "## How I work", "",
               "Requirements first, tests that trace back to them, and benchmarks reported as met *or missed*. "
               + s["ai_note"], "",
-              f"*{s['open_to']}*", "",
+              *([f"*{s['open_to']}*", ""] if s.get("open_to") else []),
               f"<sub>Generated from the same manifests as [{base.replace('https://', '')}]({base}).</sub>", ""]
     return "\n".join(lines)
 
