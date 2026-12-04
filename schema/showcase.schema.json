@@ -201,6 +201,20 @@
           "items": {
             "type": "string"
           }
+        },
+        "captions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "One caption per shot, in the same order; also used as the image's alt text"
+        },
+        "layout": {
+          "enum": [
+            "tall",
+            "wide"
+          ],
+          "description": "tall (default) for phone screenshots, wide for desktop screenshots"
         }
       },
       "description": "Paths under the hub's static/ folder"
@@ -218,7 +232,7 @@
       "type": "string",
       "format": "date"
     },
-    "track": {"enum": ["storage", "ai", "distributed"], "description": "Systems area"},
+    "track": {"enum": ["platforms", "storage", "ai", "distributed"], "description": "Systems area"},
   "status_id": {"type": "string", "description": "Key into the systems status export, for per-card evidence chips"},
   "external": {"type": "boolean", "description": "No hub page: the card links straight to links.site"},
   "imported_from": {"const": "project.json", "description": "Card generated from the repo's own project.json"},

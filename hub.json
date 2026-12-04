@@ -23,6 +23,11 @@
       "color": "aqua",
       "tracks": [
         {
+          "key": "platforms",
+          "title": "Data platforms",
+          "blurb": "End-to-end data platforms built around a real problem, each with a live demo you can click through."
+        },
+        {
           "key": "storage",
           "title": "Storage & data systems",
           "blurb": "How data is stored, logged, laid out as tables, processed in batches and streams, and governed."

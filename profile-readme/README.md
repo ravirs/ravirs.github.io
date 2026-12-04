@@ -18,6 +18,8 @@ Storage engines, Kafka-, Iceberg- and Spark-style systems, Raft, CRDTs, an MCP g
 | **AI infrastructure** | [Nearline](https://github.com/ravirs/nearline) (HNSW vector index) · [KVPager](https://github.com/ravirs/kvpager) (Paged KV cache) · [Batchwise](https://github.com/ravirs/batchwise) (LLM inference scheduler) · [Steadyhand](https://github.com/ravirs/steadyhand) (Durable agent runtime) · [Toolgate](https://github.com/ravirs/toolgate) (MCP gateway) |
 | **Distributed systems** | [Quorum](https://github.com/ravirs/quorum) (Raft consensus simulator) · [Tandem](https://github.com/ravirs/tandem) (CRDT collaborative editor) · [Burrow](https://github.com/ravirs/burrow) (Container runtime in Go) |
 
+Also: [RoboLake](https://github.com/ravirs/robolake): Ingests robot demonstrations, catches camera-to-robot clock drift, quarantines bad episodes and publishes checksummed dataset versions you can trace and diff.
+
 Also: [NYC payroll data pipelines](https://github.com/ravirs/Data-Integration-Pipelines-for-NYC-Payroll-Data-Analytics): End-to-end Azure ETL: raw payroll files into Data Lake Gen2, cleaned by Data Flows, loaded into Azure SQL and Synapse, orchestrated by Data Factory.
 
 ## iPhone apps

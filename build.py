@@ -149,6 +149,10 @@ def check(cfg: dict, manifests: list[dict]) -> tuple[list[str], list[str]]:
         for p in [imgs.get("icon")] + list(imgs.get("shots", [])):
             if p and not (ROOT / "static" / p).exists():
                 errors.append(f"{where}: image static/{p} not found")
+        if len(imgs.get("captions", [])) > len(imgs.get("shots", [])):
+            errors.append(f"{where}: more captions than shots")
+        if imgs.get("layout", "tall") not in ("tall", "wide"):
+            errors.append(f"{where}: images.layout must be 'tall' or 'wide'")
         if m.get("hidden"):
             continue
         if len(m.get("tagline", "")) > 160:
@@ -560,9 +564,16 @@ def work_page(cfg: dict, m: dict, systems: dict, prev: dict | None, nxt: dict | 
                    f'{f", {e(kp["when"])}" if kp["when"] else ""}. Each repo has its own page with the architecture, '
                    f'requirement-to-test table and benchmark results.</p>'
                    f'<section><h2>The fifteen systems</h2>{systems_list(all_manifests or [], cfg, "../")}</section>')
-    shots = (m.get("images") or {}).get("shots", [])
-    gallery = ('<section><h2>Screenshots</h2><div class="gallery">' + "".join(
-        f'<img src="../assets/{e(p)}" alt="{e(m["name"])} screenshot {n + 1}" loading="lazy">' for n, p in enumerate(shots))
+    imgs = m.get("images") or {}
+    shots, captions = imgs.get("shots", []), imgs.get("captions", [])
+
+    def shot(n: int, p: str) -> str:
+        cap = captions[n] if n < len(captions) else ""
+        img = f'<img src="../assets/{e(p)}" alt="{e(cap or m["name"] + " screenshot " + str(n + 1))}" loading="lazy">'
+        return f"<figure>{img}<figcaption>{e(cap)}</figcaption></figure>" if cap else img
+
+    wide = " wide" if imgs.get("layout") == "wide" else ""
+    gallery = (f'<section><h2>Screenshots</h2><div class="gallery{wide}">' + "".join(shot(n, p) for n, p in enumerate(shots))
                + "</div></section>") if shots else ""
     hls = m.get("highlights") or []
     hl = f'<section><h2>Highlights</h2><ul class="found">{"".join(f"<li>{e(h)}</li>" for h in hls)}</ul></section>' if hls else ""
@@ -747,6 +758,8 @@ def profile_readme(cfg: dict, manifests: list[dict], systems: dict) -> str:
              "| Area | Repos |", "|---|---|"]
     for tr in sys_sec.get("tracks", []):
         items = sorted((m for m in manifests if m.get("track") == tr["key"] and m.get("external")), key=lambda m: m.get("order", 99))
+        if not items:
+            continue
         lines.append(f"| **{tr['title']}** | " + " · ".join(
             f"[{m['name']}]({m['links']['source']}) ({m['kind']})" for m in items) + " |")
     lines.append("")

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "robolake",
+  "name": "RoboLake",
+  "full_name": "RoboLake: reproducible data for robot learning",
+  "section": "systems",
+  "track": "platforms",
+  "order": 1,
+  "kind": "Robot-learning data platform",
+  "tagline": "Ingests robot demonstrations, catches camera-to-robot clock drift, quarantines bad episodes and publishes checksummed dataset versions you can trace and diff.",
+  "summary": "Robot-learning datasets fail silently: a camera clock running 40 ms behind the joint data still trains, just badly. RoboLake ingests episodes into a content-addressed store, checks each one against 17 timing and signal rules, quarantines the ones that fail and publishes immutable versions whose IDs are the SHA-256 of their manifest. Corrections link back to the recording they replace, so every version can be traced to its sources and compared with any other.",
+  "status": "active",
+  "status_note": "v2.0.0 released",
+  "platforms": [
+    "Python",
+    "Web"
+  ],
+  "stack": [
+    "Python",
+    "SQLite",
+    "Content-addressed storage",
+    "JavaScript",
+    "GitHub Actions",
+    "LeRobot"
+  ],
+  "highlights": [
+    "The live demo replays a real failure mode: V1 quarantines an episode whose camera runs 40 ms behind the robot, V2 publishes the correction, and the Changes panel traces it back to the original recording.",
+    "A dataset version's ID is the SHA-256 of its manifest, and robolake verify re-hashes every episode, asset and validation report it pins.",
+    "17 validation rules cover clock skew, dropped frames, gaps, mislabeled frame rates, frozen state, idle episodes and joint speed limits, with one report per fault.",
+    "Validation results are stored per rules version, so new rules re-check stored episodes instead of conflicting with them, and each version pins the reports it was published with.",
+    "robolake diff matches recordings by source episode and labels each change as corrected, reverted, added, removed, newly validated or newly quarantined.",
+    "Imports the public LeRobot ALOHA dataset at a pinned Hugging Face revision and checks decoded video timestamps against the Parquet steps.",
+    "Standard-library Python and SQLite with no services to run; 36 tests pass on Python 3.11 to 3.14 in CI, and the build fails if the published demo drifts from its source."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "https://github.com/ravirs/robolake",
+    "demo": "https://ravirs.github.io/robolake/",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/robolake",
+  "source_visibility": "public",
+  "images": {
+    "icon": "img/robolake/icon.png",
+    "shots": [
+      "img/robolake/01-overview.jpg",
+      "img/robolake/02-changes.jpg",
+      "img/robolake/03-quarantine.jpg"
+    ],
+    "captions": [
+      "The incident at a glance: the camera runs 40 ms behind the robot in V1 and is aligned in V2.",
+      "V2 compared with V1: episode 3 was corrected and is now validated; the other three are unchanged.",
+      "In V1, episode 3 is quarantined: camera and state differ by up to 40 ms against a 10 ms tolerance."
+    ],
+    "layout": "wide"
+  },
+  "updated": "2026-12-04",
+  "hidden": false
+}
