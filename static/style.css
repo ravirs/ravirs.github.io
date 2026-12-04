@@ -146,6 +146,12 @@ details.sub summary { cursor: pointer; font-weight: 600; }
 .found { padding-left: 20px; } .found li { margin-bottom: 8px; }
 .gallery { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
 .gallery img { width: 220px; flex: none; border-radius: 18px; border: 1px solid var(--line); scroll-snap-align: start; }
+.gallery figure { margin: 0; flex: none; width: 220px; scroll-snap-align: start; }
+.gallery figure img { display: block; }
+.gallery figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
+.gallery.wide > img, .gallery.wide figure { width: min(640px, 84vw); }
+.gallery.wide img { border-radius: 10px; }
+.gallery.wide figure img { width: 100%; height: auto; }
 .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
 
 /* about & skills */
