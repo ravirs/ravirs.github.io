@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A laptop-sized robotics data pipeline: robot logs to a clock-corrected Iceberg lake to reproducible LeRobot training sets.">
+  <title>robopipe · Robot data pipeline</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>robopipe</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#explorer">Episodes</a>
+      <a href="#clocks">Clocks</a>
+      <a href="#datasets">Datasets</a>
+      <a href="#training">Training</a>
+      <a href="#architecture">Architecture</a>
+      <a href="https://ravirs.github.io/">All projects</a>
+    </nav>
+  </header>
+
+  <main class="shell" id="top">
+    <section class="showcase">
+      <div>
+        <p class="eyebrow">Robotics data platform, laptop-sized</p>
+        <h1>From robot logs to a training set you can rebuild</h1>
+        <p>Public LeRobot datasets stand in for a robot fleet. An edge recorder replays them with a drifting robot clock, a service ingests the logs, workers put every stream back on one clock, and an Iceberg lake feeds LeRobot datasets that rebuild byte for byte.</p>
+        <p class="note">Everything on this page was exported from a run of the pipeline on a MacBook: real lake rows, real camera frames, real clock fits.</p>
+        <div class="showcase-actions">
+          <a class="button primary" href="#explorer">Explore episodes</a>
+          <a class="button" href="#clocks">See the clock fit</a>
+        </div>
+      </div>
+      <section class="case-card" aria-label="Pipeline results">
+        <header>
+          <h2>What this run produced</h2>
+          <p id="generated"></p>
+        </header>
+        <dl class="figures">
+          <div><dt>Recordings in the lake</dt><dd id="fig-recordings"></dd></div>
+          <div><dt>Aligned frames</dt><dd id="fig-frames"></dd></div>
+          <div><dt>Worst clock-fit error</dt><dd class="positive" id="fig-clock"></dd></div>
+          <div><dt>Worst stream match gap</dt><dd class="positive" id="fig-skew"></dd></div>
+        </dl>
+        <p class="case-foot">
+          <span>Published datasets <strong id="fig-published"></strong></span>
+          <span>Rebuilt identical <strong class="positive" id="fig-rebuilt"></strong></span>
+        </p>
+      </section>
+    </section>
+
+    <ol class="route" aria-label="The eight stages">
+      <li><b>1</b>Download</li>
+      <li><b>2</b>Record</li>
+      <li><b>3</b>Ingest</li>
+      <li><b>4</b>Fix clocks</li>
+      <li><b>5</b>Lake</li>
+      <li><b>6</b>Inspect</li>
+      <li><b>7</b>Publish</li>
+      <li><b>8</b>Train</li>
+    </ol>
+
+    <section class="block" id="explorer" tabindex="-1">
+      <div class="block-head">
+        <div>
+          <h2 class="section-title">Episode explorer</h2>
+          <p>Episodes read back from the lake after stage 4 aligned them. Scrub the frames: the camera image, joint signals and match gap move together.</p>
+        </div>
+      </div>
+      <p class="notice" id="notice" role="status" hidden></p>
+      <div class="workbench" id="workbench" hidden>
+        <nav class="panel episode-library" aria-label="Episodes">
+          <ul class="episode-list" id="episode-list"></ul>
+        </nav>
+        <div class="recording">
+          <div class="recording-head">
+            <div>
+              <h3 id="ep-title"></h3>
+              <p class="mono" id="ep-sub"></p>
+            </div>
+            <span class="status-label" id="ep-status"></span>
+          </div>
+          <div class="recording-grid">
+            <section class="panel">
+              <div class="panel-head"><h4>Camera</h4><span class="mono" id="cam-name"></span></div>
+              <div class="video-frame">
+                <img id="cam-img" alt="" hidden>
+                <p class="media-message" id="cam-message" hidden></p>
+              </div>
+              <div class="transport">
+                <button type="button" id="play" aria-label="Play"></button>
+                <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Frame">
+                <output class="mono" id="frame-out" for="scrub"></output>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h4>Recording</h4></div>
+              <dl class="facts" id="facts"></dl>
+            </section>
+          </div>
+          <section class="panel">
+            <div class="panel-head chart-head">
+              <h4>Joint signals</h4>
+              <label>Joint <select id="joint"></select></label>
+            </div>
+            <div class="legend">
+              <span class="series-state">state (measured)</span>
+              <span class="series-action">action (commanded)</span>
+            </div>
+            <svg class="chart" id="chart-signal" role="img" aria-label="Joint state and action over time"></svg>
+            <div id="effort-row">
+              <div class="legend"><span class="series-effort">effort, same joint</span></div>
+              <svg class="chart short" id="chart-effort" role="img" aria-label="Joint effort over time"></svg>
+            </div>
+            <div class="legend"><span class="series-skew">worst gap between the streams matched to each frame, ms</span></div>
+            <svg class="chart short" id="chart-skew" role="img" aria-label="Stream match gap over time"></svg>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="clocks" tabindex="-1">
+      <div class="block-head">
+        <div>
+          <h2 class="section-title">Putting the robot back on the host clock</h2>
+          <p>Every message carries two times: the robot's stamp, on the robot's clock, and the recorder's log time, on the host's. Their gap is the robot clock's offset, plus a slow drift, plus jitter. Stage 4 fits a line through the gaps to put every stamp on host time, then fits each stream to its own sampling grid to strip the jitter, so camera, state, action and effort can be matched frame by frame.</p>
+        </div>
+      </div>
+      <div class="clock-grid">
+        <section class="panel">
+          <div class="panel-head"><h4>Robot stamp minus host log time</h4><span class="mono" id="clock-ep"></span></div>
+          <svg class="chart tall" id="chart-clock" role="img" aria-label="Clock gap per message with the fitted line"></svg>
+          <div class="legend"><span class="series-dots">one /joint_states message, ms</span><span class="series-fit">stage 4's fit</span></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h4>The fit</h4></div>
+          <dl class="facts" id="clock-facts"></dl>
+          <p class="panel-note">The recorder simulates a 250 ms offset, tens of ppm of drift and about 2 ms of jitter, so the fit can be scored against the truth: that is the fit error above. 50 ppm is 3 ms a minute; over an hour-long session, 180 ms, nine frames of a 50 Hz arm, against anything the host timed.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="block" id="datasets" tabindex="-1">
+      <div class="block-head">
+        <div>
+          <h2 class="section-title">Published training sets</h2>
+          <p>Stage 7 writes LeRobot v3.0 datasets from pinned Iceberg snapshots and stamps each with what it was built from. <span class="mono">robopipe publish check</span> rebuilds it from that stamp after the lake has moved on and compares every file.</p>
+        </div>
+      </div>
+      <div class="dataset-grid" id="dataset-grid"></div>
+    </section>
+
+    <section class="block" id="training" tabindex="-1">
+      <div class="block-head">
+        <div>
+          <h2 class="section-title">Training and evaluation</h2>
+          <p>Stage 8 hands a published dataset to <span class="mono">lerobot-train</span> and <span class="mono">lerobot-eval</span>, and writes a lineage file next to each checkpoint: which build, which lake snapshots, which episodes.</p>
+        </div>
+      </div>
+      <div class="panel table-wrap">
+        <table class="runs">
+          <thead><tr><th>Run</th><th>Policy</th><th>Dataset</th><th>Steps</th><th>Device</th><th>Sim success</th><th>Lineage</th></tr></thead>
+          <tbody id="runs"></tbody>
+        </table>
+      </div>
+      <p class="honest">These are short runs that prove the loop end to end on Apple Silicon (MPS, about 0.8 s per step). A policy that actually succeeds in simulation needs on the order of 100k steps, a GPU job; the success column will read 0% until one is run.</p>
+    </section>
+
+    <section class="block architecture" id="architecture" tabindex="-1">
+      <h2 class="section-title">Architecture</h2>
+      <ol class="pipeline">
+        <li><h3>1 · Download</h3><p>LeRobot pusht, ALOHA transfer-cube and ALOHA coffee, pinned to a Hub commit with a SHA-256 lock file.</p></li>
+        <li><h3>2 · Edge recorder</h3><p>Replays episodes as a robot would: MCAP chunks, a robot clock with offset, drift and jitter, resumable upload.</p></li>
+        <li><h3>3 · Ingest</h3><p>FastAPI takes chunks into S3 (SeaweedFS), tracks them in Postgres, and announces complete recordings on Kafka.</p></li>
+        <li><h3>4 · Workers</h3><p>Kafka consumers fit the clock, regularise each stream, and match camera, state, action and effort frame by frame. Idempotent, with a dead-letter topic.</p></li>
+        <li><h3>5 · Lake</h3><p>Iceberg tables on S3, catalog in Postgres (PyIceberg), queried with DuckDB. Every load is a snapshot.</p></li>
+        <li><h3>6 · Inspect</h3><p>Rerun timeline of video and signals, and a Streamlit episode search over the lake.</p></li>
+        <li><h3>7 · Publish</h3><p>LeRobot v3.0 dataset from pinned snapshots, source videos copied unchanged, byte-for-byte rebuild check.</p></li>
+        <li><h3>8 · Train</h3><p>Diffusion Policy or ACT via LeRobot, evaluated in the PushT and ALOHA simulators, with lineage per checkpoint.</p></li>
+      </ol>
+      <div class="lake-tables" id="lake-tables"></div>
+      <p class="stack">Python 3.12 · uv · Docker Compose · MCAP · FastAPI · SeaweedFS · Postgres · Kafka (KRaft) · PyIceberg · DuckDB · Rerun · Streamlit · LeRobot · PyTorch (MPS) · <span id="tests"></span></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with Claude Code as a pair programmer. The requirements, architecture, review and verification are mine.</p>
+    <p class="mono" id="footer-generated"></p>
+  </footer>
+</body>
+</html>

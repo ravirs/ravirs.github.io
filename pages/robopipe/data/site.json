@@ -1,0 +1,266 @@
+{
+ "generated": "2026-12-04",
+ "totals": {
+  "recordings": 103,
+  "frames": 29535,
+  "max_clock_error_ms": 0.544,
+  "max_skew_ms": 1.38,
+  "datasets": {
+   "aloha_coffee": {
+    "episodes": 3,
+    "frames": 3300
+   },
+   "pusht": {
+    "episodes": 50,
+    "frames": 6235
+   },
+   "transfer_cube": {
+    "episodes": 50,
+    "frames": 20000
+   }
+  }
+ },
+ "tables": [
+  {
+   "table": "robopipe.frames",
+   "rows": 29535,
+   "data_files": 103,
+   "snapshots": 119,
+   "partitioned_by": [
+    "robot_id",
+    "ts_day"
+   ]
+  },
+  {
+   "table": "robopipe.camera_frames",
+   "rows": 26235,
+   "data_files": 100,
+   "snapshots": 110,
+   "partitioned_by": [
+    "robot_id",
+    "ts_day"
+   ]
+  },
+  {
+   "table": "robopipe.recordings",
+   "rows": 103,
+   "data_files": 103,
+   "snapshots": 119,
+   "partitioned_by": []
+  }
+ ],
+ "episodes": [
+  {
+   "dataset": "pusht",
+   "episode": 0,
+   "recording_id": "rec-e958b59edacb5ef1",
+   "frames": 161,
+   "fps": 10.0,
+   "duration_s": 16.0,
+   "clock_error_ms": 0.078,
+   "max_skew_ms": 0.54,
+   "cameras": 1,
+   "effort": false
+  },
+  {
+   "dataset": "pusht",
+   "episode": 1,
+   "recording_id": "rec-d6b301ad4b31d542",
+   "frames": 118,
+   "fps": 10.0,
+   "duration_s": 11.7,
+   "clock_error_ms": 0.433,
+   "max_skew_ms": 0.44,
+   "cameras": 1,
+   "effort": false
+  },
+  {
+   "dataset": "pusht",
+   "episode": 2,
+   "recording_id": "rec-27e7233c2fb66c57",
+   "frames": 141,
+   "fps": 10.0,
+   "duration_s": 14.0,
+   "clock_error_ms": 0.233,
+   "max_skew_ms": 1.14,
+   "cameras": 1,
+   "effort": false
+  },
+  {
+   "dataset": "transfer_cube",
+   "episode": 0,
+   "recording_id": "rec-8019747ffb1a7b96",
+   "frames": 400,
+   "fps": 50.0,
+   "duration_s": 7.98,
+   "clock_error_ms": 0.074,
+   "max_skew_ms": 0.62,
+   "cameras": 1,
+   "effort": false
+  },
+  {
+   "dataset": "transfer_cube",
+   "episode": 1,
+   "recording_id": "rec-f6109a97d82f137a",
+   "frames": 400,
+   "fps": 50.0,
+   "duration_s": 7.98,
+   "clock_error_ms": 0.132,
+   "max_skew_ms": 0.41,
+   "cameras": 1,
+   "effort": false
+  },
+  {
+   "dataset": "transfer_cube",
+   "episode": 2,
+   "recording_id": "rec-c2b6ea9fec8a1292",
+   "frames": 400,
+   "fps": 50.0,
+   "duration_s": 7.98,
+   "clock_error_ms": 0.123,
+   "max_skew_ms": 0.5,
+   "cameras": 1,
+   "effort": false
+  },
+  {
+   "dataset": "aloha_coffee",
+   "episode": 0,
+   "recording_id": "rec-a9e00a4358c7ecc5",
+   "frames": 1100,
+   "fps": 50.0,
+   "duration_s": 21.98,
+   "clock_error_ms": 0.024,
+   "max_skew_ms": 0.21,
+   "cameras": 0,
+   "effort": true
+  },
+  {
+   "dataset": "aloha_coffee",
+   "episode": 1,
+   "recording_id": "rec-bf27db3722509eb7",
+   "frames": 1100,
+   "fps": 50.0,
+   "duration_s": 21.98,
+   "clock_error_ms": 0.02,
+   "max_skew_ms": 0.39,
+   "cameras": 0,
+   "effort": true
+  },
+  {
+   "dataset": "aloha_coffee",
+   "episode": 2,
+   "recording_id": "rec-642d51cb5a7a61f6",
+   "frames": 1100,
+   "fps": 50.0,
+   "duration_s": 21.98,
+   "clock_error_ms": 0.053,
+   "max_skew_ms": 0.64,
+   "cameras": 0,
+   "effort": true
+  }
+ ],
+ "published": [
+  {
+   "name": "pusht_v1",
+   "where": "source_dataset = 'pusht'",
+   "episodes": 50,
+   "frames": 6235,
+   "snapshots": {
+    "camera_frames": "1048927177662761880",
+    "frames": "6379926561636912395",
+    "recordings": "2192922555178167144"
+   },
+   "source": {
+    "dataset": "pusht",
+    "repo_id": "lerobot/pusht",
+    "commit": "b1c3ecbae7f244acc039a3dbc255a00dad1372b9"
+   },
+   "files": {
+    "data/chunk-000/file-000.parquet": "e2676b8ceac3f1b438d755df9d520f1c77ce7b8b079f0f2ae97a9f24854b1fdb",
+    "meta/episodes/chunk-000/file-000.parquet": "4b75f532197dc3900123c9945328c15228db310bab9406a716740c7c9c25e3c1",
+    "meta/info.json": "9199d9c3243f12ea678d6ccf8ef274f03895fa43f95c545c5c6ed5b1ce156e82",
+    "meta/stats.json": "3253f46e5862fd21a5b92d8a40def4bded7692605c29e069a893097e3cdc0c47",
+    "meta/tasks.parquet": "f14d553091f1572689fa45ddfee4f8cf7a818cb13fae4087103baa6e12186a1e",
+    "videos/observation.image/chunk-000/file-000.mp4": "f58d11857651dad5983c021b56a50a68a6ce19068834c1fb5cac099219fb3a78"
+   },
+   "built_by": "robopipe 5b7ab473219aba3f19c53077646c0e0fc993963f-dirty",
+   "rebuild_identical": true
+  },
+  {
+   "name": "transfer_cube_v1",
+   "where": "source_dataset = 'transfer_cube'",
+   "episodes": 50,
+   "frames": 20000,
+   "snapshots": {
+    "camera_frames": "1048927177662761880",
+    "frames": "6379926561636912395",
+    "recordings": "2192922555178167144"
+   },
+   "source": {
+    "dataset": "transfer_cube",
+    "repo_id": "lerobot/aloha_sim_transfer_cube_human",
+    "commit": "6a43d500f101255823a9d2b9dc244eeb01a2cd31"
+   },
+   "files": {
+    "data/chunk-000/file-000.parquet": "a55a4be880fe02ce8a92070e0741d3c8610fac50231ee371bdcfdc7985b19ba0",
+    "meta/episodes/chunk-000/file-000.parquet": "196e60e0ea229283baf7c69dd86a16cb1babdc3ca2a968df4a66b4cabc109514",
+    "meta/info.json": "1ed9cc42c5aca68a9b23dec6bb48f164e7a1aba7334f785f3bef5c02c4fd18a7",
+    "meta/stats.json": "afae248bdea7154c355d246b027c71ac7e4d9f8061e792e9204769e05c033ffe",
+    "meta/tasks.parquet": "68df5740ff6a6ace13e6b59ef7800bbff24e1cee62ce2dd63e4e0d083f8b25b9",
+    "videos/observation.images.top/chunk-000/file-000.mp4": "e16528b7da7dd433a60cb0e17c59689fc834be43fc0f0b24586377c833fcd0de"
+   },
+   "built_by": "robopipe 5b7ab473219aba3f19c53077646c0e0fc993963f-dirty",
+   "rebuild_identical": true
+  }
+ ],
+ "training": [
+  {
+   "run": "act_smoke",
+   "policy": "act",
+   "steps": 30,
+   "batch_size": 8,
+   "device": "mps",
+   "dataset": "transfer_cube_v1",
+   "lake_snapshots": {
+    "camera_frames": "1048927177662761880",
+    "frames": "6379926561636912395",
+    "recordings": "2192922555178167144"
+   },
+   "eval": {
+    "episodes": 1,
+    "success_pct": 0.0
+   }
+  },
+  {
+   "run": "pusht_v1_diffusion_20",
+   "policy": "diffusion",
+   "steps": 20,
+   "batch_size": 8,
+   "device": "mps",
+   "dataset": "pusht_v1",
+   "lake_snapshots": {
+    "camera_frames": "1048927177662761880",
+    "frames": "6379926561636912395",
+    "recordings": "2192922555178167144"
+   },
+   "eval": null
+  },
+  {
+   "run": "smoke",
+   "policy": "diffusion",
+   "steps": 40,
+   "batch_size": 8,
+   "device": "mps",
+   "dataset": "pusht_v1",
+   "lake_snapshots": {
+    "camera_frames": "1048927177662761880",
+    "frames": "6379926561636912395",
+    "recordings": "2192922555178167144"
+   },
+   "eval": {
+    "episodes": 2,
+    "success_pct": 0.0
+   }
+  }
+ ]
+}

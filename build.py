@@ -804,6 +804,9 @@ def build(out: Path, drafts: bool) -> None:
     (out / "work").mkdir(parents=True)
     (out / "notes").mkdir()
     shutil.copytree(ROOT / "static", out / "assets")
+    # Self-contained project demos hosted here (for projects whose repo is private): pages/<id>/ -> /<id>/
+    for page in sorted((ROOT / "pages").glob("*/")) if (ROOT / "pages").exists() else []:
+        shutil.copytree(page, out / page.name)
     (out / ".nojekyll").write_text("")
     if cfg["site"].get("custom_domain"):
         (out / "CNAME").write_text(cfg["site"]["custom_domain"] + "\n")

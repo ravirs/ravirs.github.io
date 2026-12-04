@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "robopipe",
+  "name": "robopipe",
+  "full_name": "robopipe: robotics data pipeline, laptop-sized",
+  "section": "systems",
+  "track": "platforms",
+  "order": 2,
+  "kind": "Robot data pipeline",
+  "tagline": "Robot logs to a clock-corrected Iceberg lake to LeRobot training sets that rebuild byte for byte.",
+  "summary": "Public LeRobot datasets stand in for a robot fleet. An edge recorder replays them as MCAP with a drifting robot clock, a FastAPI service ingests the logs into S3 and Kafka, workers fit the clock and align camera, state, action and effort frame by frame, and an Iceberg lake feeds LeRobot v3.0 datasets that are published from pinned snapshots and rebuilt byte for byte. Stage 8 trains Diffusion Policy and ACT with LeRobot and records lineage per checkpoint.",
+  "status": "active",
+  "status_note": "8 stages built; full training runs need a GPU",
+  "platforms": [
+    "Python",
+    "Web"
+  ],
+  "stack": [
+    "Python",
+    "MCAP",
+    "FastAPI",
+    "Kafka",
+    "Iceberg",
+    "DuckDB",
+    "Rerun",
+    "LeRobot"
+  ],
+  "highlights": [
+    "103 recordings and 29,535 aligned frames from PushT and two ALOHA datasets, with a worst clock-fit error of 0.54 ms against the simulated truth.",
+    "Stage 4 fits robot-vs-host clock offset and drift through jitter, then matches every stream to its frames; the worst match gap is 1.38 ms.",
+    "Published datasets are built from pinned Iceberg snapshots and robopipe publish check rebuilds them identically after the lake moves on.",
+    "LeRobot loads the published datasets and trains on them; every checkpoint carries a lineage file naming its dataset build and lake snapshots."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "",
+    "demo": "https://ravirs.github.io/robopipe/",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/robotics-pipeline-poc",
+  "source_visibility": "private",
+  "images": {},
+  "updated": "2026-12-04",
+  "hidden": false
+}
