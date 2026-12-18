@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "waferlens",
+  "name": "WaferLens",
+  "full_name": "WaferLens: Gemma vision lab for wafer maps",
+  "section": "ai",
+  "order": 11,
+  "kind": "Vision-language model experiment",
+  "tagline": "Can a fine-tuned Gemma vision model catch faint wafer-map scratches that a spatial classifier calls random noise? Offline demo, measured baseline, QLoRA plan.",
+  "summary": "A seeded generator draws 2,400 synthetic wafer maps across six failure patterns. A logistic regression on 12 spatial features gets 288 of 300 held-out maps right but misses five scratches, three of which it calls Random. WaferLens lets you guess each map blind, open every error from the confusion matrix, and step through a QLoRA training design for Gemma 4 E2B that compares the base and adapted model on the same test IDs.",
+  "status": "prototype",
+  "status_note": "CPU baseline measured; Gemma GPU run pending",
+  "platforms": [
+    "Python",
+    "Web"
+  ],
+  "stack": [
+    "Python",
+    "scikit-learn",
+    "Gemma 4",
+    "QLoRA",
+    "PEFT",
+    "JavaScript",
+    "GitHub Actions"
+  ],
+  "highlights": [
+    "Blind review: choose a pattern before the reference and the model's prediction appear.",
+    "Every nonzero cell of the confusion matrix opens the maps behind it; the Scratch-to-Random cell holds three.",
+    "Spatial baseline: 96.0% accuracy, 0.960 macro F1 and 45 of 50 scratches on held-out maps.",
+    "The training walkthrough shows answer-only loss masking and how adapter size grows with rank.",
+    "The GPU script trains a rank-16 adapter on a 4-bit Gemma 4 E2B and exports paired base and adapted predictions that the demo validates on import.",
+    "One self-contained HTML file with no network requests; CI fails if the published demo drifts from a fresh build."
+  ],
+  "links": {
+    "app_store": "",
+    "site": "",
+    "support": "",
+    "privacy": "",
+    "source": "https://github.com/ravirs/waferlens",
+    "demo": "https://ravirs.github.io/waferlens/",
+    "video": "",
+    "writeup": ""
+  },
+  "repo": "ravirs/waferlens",
+  "source_visibility": "public",
+  "images": {
+    "icon": "img/waferlens/icon.png",
+    "shots": [
+      "img/waferlens/01-inspect.jpg",
+      "img/waferlens/02-evaluate.jpg",
+      "img/waferlens/03-fine-tune.jpg"
+    ],
+    "captions": [
+      "Blind review of W-51000: pick a failure pattern before the answer is shown.",
+      "The baseline's confusion matrix on 300 held-out maps; amber cells open the errors.",
+      "Inside a QLoRA step: a rank-16 adapter adds 131,072 weights to one 4,096 × 4,096 projection."
+    ],
+    "layout": "wide"
+  },
+  "updated": "2026-12-18",
+  "hidden": false
+}
