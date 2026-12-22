@@ -32,11 +32,11 @@ also renders a 1200×630 social preview image per page (what LinkedIn shows when
 
 | Path | What it is |
 |---|---|
-| `hub.json` | Site config: name, headline, links, sections, featured items, home-page stats, skills groups |
+| `hub.json` | Site config: name, headline, photo, links, the home page's selected projects and experience, sections, skills groups |
 | `manifests/*.json` | One card per project ([schema](schema/showcase.schema.json)) |
 | `content/about.md` | About page text |
 | `content/notes/*.md` | Long-form notes (front matter: `title`, `date`, `summary`, `draft`) |
-| `static/` | CSS, favicon, app icons and screenshots |
+| `static/` | CSS, fonts (IBM Plex Sans, OFL), favicon, app icons and screenshots |
 | `data/systems-status.json` | Snapshot of the verified status from Mission Control (`mission-control/mc.py site-data`), for the figures and per-card evidence chips |
 | `profile-readme/README.md` | Generated GitHub profile README |
 | `docs/plan.md` | Information architecture, hosting and the manifest pattern |
@@ -48,6 +48,8 @@ also renders a 1200×630 social preview image per page (what LinkedIn shows when
 - **An app goes live:** add its App Store URL to `links.app_store` in its manifest. The card switches to "On the App Store" with a download button.
 - **New project:** `python3 build.py new <id> <section>`, or commit a `showcase.json` to that project's repo and build with `--fetch`.
 - **New weekly note:** add `content/notes/YYYY-MM-DD-slug.md` with `draft: false`, build, push. Republish on Medium with the canonical link set to the note's URL.
+- **Home page projects:** edit `selected` in `hub.json`. Every other project appears on `projects.html`.
+- **Photo:** put it in `static/img/home/` and set `site.photo` in `hub.json`, for example `img/home/photo.jpg`. A placeholder is there now.
 - **Custom domain:** set `site.custom_domain` in `hub.json` (see `docs/plan.md` first).
 
 Many of these projects were built with AI pair programmers, mostly Claude Code, and so was this site generator.

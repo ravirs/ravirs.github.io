@@ -3,8 +3,11 @@
     "name": "Ravindra Sawant",
     "short": "Ravi Sawant",
     "role": "Software architect",
-    "headline": "I design data platforms and lakehouses, and rebuild the engines underneath from scratch to understand them.",
-    "lede": "Fifteen tested systems prototypes (storage engines, Kafka-, Iceberg- and Spark-style data systems, Raft, CRDTs, an MCP gateway and a Go container runtime), six privacy-first iPhone apps, and a set of AI agent, computer-vision and quant research tools.",
+    "headline": "I build data platforms for chip fabs, robots and AI agents.",
+    "lede": [
+      "I'm a software architect in San Jose. I've spent more than 15 years writing software for semiconductor equipment, from robot control to the Iceberg lakehouse I work on now.",
+      "On my own time I build smaller versions of the systems I depend on, to see where they break."
+    ],
     "base_url": "https://ravirs.github.io",
     "custom_domain": "",
     "github_user": "ravirs",
@@ -13,13 +16,14 @@
     "email": "",
     "location": "",
     "open_to": "",
-    "ai_note": "Many of these projects were built with AI pair programmers, mostly Claude Code. The product decisions, architecture, review and verification are mine: I write the requirements, read the code, run the tests and break things on purpose."
+    "ai_note": "Many of these projects were built with AI pair programmers, mostly Claude Code. The product decisions, architecture, review and verification are mine: I write the requirements, read the code, run the tests and break things on purpose.",
+    "photo": "img/home/photo-placeholder.svg"
   },
   "sections": [
     {
       "key": "systems",
       "title": "Systems & data engineering",
-      "blurb": "Fifteen systems I rebuilt from scratch to understand data and AI infrastructure from the inside. Each is its own repo with a page, tests traced to requirements, and benchmarks.",
+      "blurb": "Two larger data platforms and fifteen smaller systems, each in its own repo with tests and benchmarks.",
       "color": "aqua",
       "tracks": [
         {
@@ -48,37 +52,14 @@
     {
       "key": "ios",
       "title": "iPhone apps",
-      "blurb": "Small, private, offline-first apps. No accounts, ads or tracking: everything stays on the device.",
+      "blurb": "Small apps that work offline, with no accounts, ads or tracking.",
       "color": "blue"
     },
     {
       "key": "ai",
-      "title": "AI agents, vision & quant tools",
-      "blurb": "Multi-agent LLM apps, real-time voice coaching, computer vision and strategy backtesting.",
+      "title": "AI, vision and trading tools",
+      "blurb": "Prototypes and experiments.",
       "color": "orange"
-    }
-  ],
-  "featured": [
-    "systems",
-    "clearspoke",
-    "interviewace"
-  ],
-  "stats": [
-    {
-      "value": "systems:projects",
-      "label": "systems built from scratch"
-    },
-    {
-      "value": "systems:tests_passed",
-      "label": "acceptance tests passing in those systems"
-    },
-    {
-      "value": "systems:bench",
-      "label": "benchmark targets met"
-    },
-    {
-      "value": "count:ios",
-      "label": "iPhone apps built for the App Store"
     }
   ],
   "systems_status": {
@@ -249,5 +230,74 @@
       "Gemini Live API",
       "Docker"
     ]
-  }
+  },
+  "selected": [
+    {
+      "name": "RoboLake",
+      "url": "https://ravirs.github.io/robolake/",
+      "source": "https://github.com/ravirs/robolake",
+      "image": "img/home/robolake.jpg",
+      "alt": "RoboLake's episode explorer: a camera replay beside its validation results",
+      "text": "Checks robot recordings before they are used for training. In the sample data, one camera runs 40 ms behind the arm. RoboLake holds that recording back and publishes a corrected version.",
+      "tech": "Python, SQLite"
+    },
+    {
+      "name": "NYC Mobility & Health Lakehouse",
+      "url": "https://ravirs.github.io/nyc-mobility-health-lakehouse/demo/",
+      "source": "https://github.com/ravirs/nyc-mobility-health-lakehouse",
+      "image": "img/home/nyc.jpg",
+      "alt": "The project's Databricks dashboard",
+      "text": "A Databricks platform that asks whether New Yorkers can get to their medical care. The taxi data is public and the patient data is synthetic. The two meet only in anonymized tables.",
+      "tech": "Databricks, Unity Catalog, Terraform"
+    },
+    {
+      "name": "Enterprise MCP Gateway",
+      "url": "https://ravirs.github.io/enterprise-mcp-gateway/",
+      "source": "https://github.com/ravirs/enterprise-mcp-gateway",
+      "image": "img/home/mcp.jpg",
+      "alt": "A tool call refused because the tool's definition had changed",
+      "text": "Sits between AI agents and the tools they call. It checks who is asking, applies the access rules and logs the call. If a tool changes after approval, it is blocked until someone reviews it.",
+      "tech": "Python, Postgres, Redis"
+    },
+    {
+      "name": "Autonomous Data Engineer",
+      "url": "https://ravirs.github.io/autonomous-data-engineer/",
+      "source": "https://github.com/ravirs/autonomous-data-engineer",
+      "image": "img/home/ade.jpg",
+      "alt": "A failed daily run and two possible fixes",
+      "text": "Repairs a broken pipeline on a copy of the data, then asks a person to approve the fix. The test bench is done. The agent has not run on a live model yet.",
+      "tech": "Dagster, dbt, DuckDB, Postgres"
+    },
+    {
+      "name": "Floe",
+      "url": "https://ravirs.github.io/floe/",
+      "source": "https://github.com/ravirs/floe",
+      "text": "A small Iceberg-style table format. When two writers commit at once, one wins and the other can rebase without losing its rows.",
+      "tech": "Python, Parquet, SQLite"
+    },
+    {
+      "name": "Watermark",
+      "url": "https://ravirs.github.io/watermark/",
+      "source": "https://github.com/ravirs/watermark",
+      "text": "An event-time stream processor. I crashed it at seven different points, and each recovery matched an uninterrupted run.",
+      "tech": "Python, SQLite"
+    }
+  ],
+  "experience": [
+    {
+      "when": "2020 to now",
+      "title": "Software architect",
+      "text": "Semiconductor equipment. Data platform, machine vision and robot control."
+    },
+    {
+      "when": "2013 to 2020",
+      "title": "Senior software engineer",
+      "text": "Semiconductor equipment. Manufacturing and equipment data pipelines."
+    },
+    {
+      "when": "2007 to 2012",
+      "title": "Software engineer",
+      "text": "Semiconductor equipment. Real-time control software and operator screens."
+    }
+  ]
 }
