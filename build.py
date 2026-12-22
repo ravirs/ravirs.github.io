@@ -165,9 +165,14 @@ def check(cfg: dict, manifests: list[dict]) -> tuple[list[str], list[str]]:
             errors.append(f"{where}: external items need links.site and links.source (the card links straight to them)")
         if not any((m.get("links") or {}).values()) and m.get("metrics_from") != "systems":
             warnings.append(f"{where}: no public links; the card has nothing to click through to")
-    for fid in cfg.get("featured", []):
-        if fid not in seen:
-            errors.append(f"hub.json: featured id '{fid}' has no manifest")
+    for it in cfg.get("selected", []):
+        if not (it.get("url", "").startswith("https://") and it.get("source", "").startswith("https://")):
+            errors.append(f"hub.json: selected '{it.get('name')}' needs https url and source")
+        if it.get("image") and not (ROOT / "static" / it["image"]).exists():
+            errors.append(f"hub.json: image static/{it['image']} not found")
+    photo = cfg["site"].get("photo")
+    if photo and not (ROOT / "static" / photo).exists():
+        errors.append(f"hub.json: photo static/{photo} not found")
     return errors, warnings
 
 
@@ -299,22 +304,6 @@ def systems_kpis(systems: dict) -> dict:
             "loc": k.get("loc", 0), "when": systems.get("generated_at", "")[:10]}
 
 
-def verified_chips(m: dict, systems: dict) -> str:
-    """Per-project evidence from the systems status export: requirements, tests and benchmark targets."""
-    st = (systems.get("projects") or {}).get(m.get("status_id", ""))
-    if not st:
-        return ""
-    t, b = st.get("tests") or {}, st.get("benchmark") or {}
-    targets = b.get("targets", [])
-    met = sum(1 for x in targets if x.get("met"))
-    out = [(st["p0_pass"] == st["p0_total"], f"{st['p0_pass']}/{st['p0_total']} core requirements"),
-           (bool(t.get("passed")) and not t.get("failed"), f"{t.get('passed', 0)} tests passing")]
-    if targets:
-        out.append((met == len(targets), f"{met}/{len(targets)} benchmark targets"))
-    return "".join(f'<span class="chip status lv-{"good" if ok else "info"}"><span class="dot" aria-hidden="true">'
-                   f'{"✓" if ok else "•"}</span>{e(lbl)}</span>' for ok, lbl in out)
-
-
 def href(m: dict, up: str) -> str:
     """Where a card points: its own page on the hub, or (for external items) the project's own site."""
     return (m.get("links") or {}).get("site") if m.get("external") else f"{up}work/{m['id']}.html"
@@ -332,21 +321,6 @@ def systems_list(manifests: list[dict], cfg: dict, up: str = "") -> str:
                        f' · <a class="small" href="{e(m["links"]["source"])}">source</a></li>' for m in items)
         out.append(f'<div><h3>{e(tr["title"])}</h3><ul class="sublist">{rows}</ul></div>')
     return f'<div class="tracklist">{"".join(out)}</div>' if out else ""
-
-
-def card(m: dict, up: str, systems: dict | None = None) -> str:
-    hl = (m.get("highlights") or [])[:1]
-    ext = m.get("external")
-    chips = verified_chips(m, systems or {}) if ext else status_chip(m) + "".join(chip(s) for s in (m.get("stack") or [])[:3])
-    return f"""<article class="card sec-{e(m['section'])}">
-  <a class="card-main" href="{e(href(m, up))}"{' rel="noopener"' if ext else ''}>
-    <div class="card-head">{thumb(m, up)}<div><h3>{e(m['name'])}</h3><p class="kind">{e(m.get('kind', ''))}</p></div></div>
-    <p class="tagline">{e(m['tagline'])}</p>
-    {''.join(f'<p class="hl">{e(h)}</p>' for h in hl)}
-  </a>
-  <div class="card-foot"><div class="chips">{chips}</div>
-  <div class="links">{link_row(m, up, limit=3, note_private=m['section'] != 'ios')}</div></div>
-</article>"""
 
 
 def from_project_json(pj: dict) -> dict:
@@ -409,7 +383,9 @@ def page(cfg: dict, title: str, body: str, depth: int = 0, description: str | No
     base = site_url(cfg)
     desc = description or s["headline"]
     url = f"{base}/{path}"
-    navs = [("index.html#work", "Work", "work"), ("about.html", "About & skills", "about"), ("notes/index.html", "Notes", "notes")]
+    navs = [("projects.html", "Projects", "work"), ("about.html", "About", "about")]
+    if cfg.get("_has_notes"):  # no point linking to an empty page
+        navs.insert(1, ("notes/index.html", "Writing", "notes"))
     links = "".join(f'<a href="{up}{href}"{" aria-current=\"page\"" if key == nav else ""}>{lbl}</a>' for href, lbl, key in navs)
     return f"""<!doctype html>
 <html lang="en">
@@ -435,8 +411,8 @@ def page(cfg: dict, title: str, body: str, depth: int = 0, description: str | No
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap nav-inner">
-  <a class="brand" href="{up}index.html"><span class="mark" aria-hidden="true">RS</span>{e(s['name'])}</a>
-  <nav aria-label="Main">{links}<a href="{e(s['github'])}" rel="me">GitHub</a><a href="{e(s['linkedin'])}" rel="me">LinkedIn</a></nav>
+  <a class="brand" href="{up}index.html">{e(s['name'])}</a>
+  <nav aria-label="Main">{links}</nav>
 </div></header>
 <main id="main" class="wrap">
 {body}
@@ -444,8 +420,7 @@ def page(cfg: dict, title: str, body: str, depth: int = 0, description: str | No
 <footer class="foot"><div class="wrap">
   <p><a href="{e(s['linkedin'])}" rel="me">LinkedIn</a> · <a href="{e(s['github'])}" rel="me">GitHub</a>{f' · <a href="mailto:{e(s["email"])}">Email</a>' if s.get('email') else ''}
   · <a href="{up}feed.xml">RSS</a> · © {datetime.now().year} {e(s['name'])}</p>
-  <p class="muted">{e(s['ai_note'])}</p>
-  <p class="muted small">This site is generated from one small manifest per project. <a href="{e(s['github'])}/{e(cfg['site']['github_user'])}.github.io">How it's built</a>.</p>
+  <p class="muted">Many of these projects were built with AI pair programmers. <a href="{up}about.html#how-i-use-ai">How I use AI</a>.</p>
 </div></footer>
 </body>
 </html>
@@ -458,90 +433,65 @@ def site_url(cfg: dict) -> str:
 
 
 # ---------------------------------------------------------------------------------------------------- pages
-def stat_value(spec: str, manifests: list[dict], kp: dict) -> str:
-    kind, _, key = spec.partition(":")
-    if kind == "count":
-        return str(sum(1 for m in manifests if m["section"] == key))
-    if kind == "systems":
-        return str(kp.get(key, "–"))
-    return spec
+def index_page(cfg: dict, notes: list[dict]) -> str:
+    """Home: who I am, a few selected projects (hub.json "selected"), experience, latest notes."""
+    s = cfg["site"]
+
+    def project(it: dict) -> str:
+        links = f'<a href="{e(it["source"])}">Source</a>'
+        text = (f'<div><h3><a href="{e(it["url"])}">{e(it["name"])}</a></h3><p>{e(it["text"])}</p>'
+                f'<p class="meta">{e(it["tech"])} · {links}</p></div>')
+        if not it.get("image"):
+            return f'<article class="proj plain">{text}</article>'
+        return (f'<article class="proj"><img src="assets/{e(it["image"])}" alt="{e(it.get("alt", ""))}" loading="lazy">'
+                f'{text}</article>')
+
+    items = cfg["selected"]
+    shown = "".join(project(it) for it in items if it.get("image"))
+    plain = "".join(project(it) for it in items if not it.get("image"))
+    jobs = "".join(f'<div class="job"><p class="meta">{e(j["when"])}</p><div><h3>{e(j["title"])}</h3><p>{e(j["text"])}</p></div></div>'
+                   for j in cfg.get("experience", []))
+    photo = f'<img class="photo" src="assets/{e(s["photo"])}" alt="{e(s["name"])}">' if s.get("photo") else ""
+    latest = ""
+    if notes:
+        latest = ('<section class="section" id="notes"><h2>Writing</h2><ul class="notes">'
+                  + "".join(f'<li><a href="notes/{e(n["slug"])}.html">{e(n["title"])}</a> <span class="meta">{e(n.get("date", ""))}</span></li>'
+                            for n in notes[:3]) + "</ul></section>")
+    body = f"""
+<section class="hero{' with-photo' if photo else ''}"><div>
+  <h1>{e(s['headline'])}</h1>
+  {''.join(f'<p>{e(p)}</p>' for p in s['lede'])}
+  <p class="profiles"><a href="{e(s['github'])}" rel="me">GitHub</a><a href="{e(s['linkedin'])}" rel="me">LinkedIn</a></p>
+</div>{photo}</section>
+<section class="section" id="work"><h2>Selected work</h2>
+{shown}<div class="pair">{plain}</div>
+<p class="more"><a href="projects.html">All projects</a></p></section>
+{latest}
+<section class="section"><h2>Experience</h2>{jobs}</section>"""
+    return page(cfg, f"{s['name']} · {s['role']}", body)
 
 
-def index_page(cfg: dict, manifests: list[dict], systems: dict, notes: list[dict]) -> str:
-    s, kp = cfg["site"], systems_kpis(systems)
-    by_id = {m["id"]: m for m in manifests}
-    stats = "".join(f'<div class="stat"><b>{e(stat_value(st["value"], manifests, kp))}</b><span>{e(st["label"])}</span></div>'
-                    for st in cfg["stats"])
-    feats = []
-    for fid in cfg["featured"]:
-        m = by_id[fid]
-        extra, links = "", link_row(m, '', limit=3)
-        if m.get("metrics_from") == "systems":
-            extra = (f'<p class="metric-line">{e(kp["p0"])} core requirements verified · {e(str(kp["tests_passed"]))} tests passing'
-                     f' · {e(kp["bench"])} benchmark targets met</p>'
-                     + '<p class="brands">' + " · ".join(f'<a href="{e(x["links"]["site"])}">{e(x["name"])}</a>'
-                                                       for x in sorted((x for x in manifests if x.get("external")),
-                                                                       key=lambda x: (_track_index(cfg, x), x.get("order", 99)))) + "</p>")
-            links = ('<a class="btn primary" href="#systems">Browse all fifteen</a>'
-                     f'<a class="btn" href="work/{e(m["id"])}.html">How they’re built</a>')
-        shots = (m.get("images") or {}).get("shots", [])[:2]
-        gallery = "".join(f'<img src="assets/{e(p)}" alt="{e(m["name"])} screenshot" loading="lazy">' for p in shots)
-        feats.append(f"""<article class="feature sec-{e(m['section'])}">
-  <div class="feature-text"><p class="kicker">{e(next(x['title'] for x in cfg['sections'] if x['key'] == m['section']))}</p>
-  <h3><a href="{e(href(m, ''))}">{e(m.get('full_name') or m['name'])}</a></h3>
-  <p>{e(m['tagline'])}</p>{extra}
-  {'' if m.get('metrics_from') else f'<div class="chips">{status_chip(m)}</div>'}
-  <div class="links">{links}</div></div>
-  {f'<div class="feature-shots">{gallery}</div>' if gallery else ''}
-</article>""")
+def projects_page(cfg: dict, manifests: list[dict]) -> str:
+    """Every project as a plain list, grouped by section and track."""
+    def row(m: dict) -> str:
+        links = m.get("links") or {}
+        extra = [f'<a href="{e(links[k])}">{lbl}</a>' for k, lbl in (("app_store", "App Store"), ("demo", "Demo"), ("source", "Source")) if links.get(k)]
+        note = status_of(m)[1]
+        if note != "Active":
+            extra.insert(0, e(note))
+        return (f'<li><div><a href="{e(href(m, ""))}">{e(m["name"])}</a><p class="meta">{e(m.get("kind", ""))}</p></div>'
+                f'<div><p>{e(m["tagline"])}</p><p class="meta">{" · ".join(extra)}</p></div></li>')
+
     secs = []
     for sec in cfg["sections"]:
         items = sorted((m for m in manifests if m["section"] == sec["key"] and not m.get("metrics_from")), key=lambda m: m.get("order", 99))
-        groups = []
-        for tr in sec.get("tracks", []):
-            tr_items = [m for m in items if m.get("track") == tr["key"]]
-            if tr_items:
-                count = f'{len(tr_items)} {"repo" if len(tr_items) == 1 else "repos"}'
-                blurb = f'<p class="muted track-blurb">{e(tr["blurb"])}</p>' if tr.get("blurb") else ""
-                cards = "".join(card(m, "", systems) for m in tr_items)
-                groups.append(f'<div class="track"><h3 class="track-title">{e(tr["title"])} <span class="muted small">{count}</span></h3>'
-                              f'{blurb}<div class="grid">{cards}</div></div>')
-        rest = [m for m in items if not m.get("track")]
-        if rest:
-            title = f'<h3 class="track-title">{e(sec.get("rest_title", ""))}</h3>' if groups and sec.get("rest_title") else ""
-            groups.append(f'<div class="track">{title}<div class="grid">{"".join(card(m, "", systems) for m in rest)}</div></div>')
-        secs.append(f"""<section class="section sec-{e(sec['key'])}" id="{e(sec['key'])}" aria-labelledby="h-{e(sec['key'])}">
-  <div class="section-head"><h2 id="h-{e(sec['key'])}"><span class="swatch" aria-hidden="true"></span>{e(sec['title'])}</h2>
-  <p class="muted">{e(sec['blurb'])}</p></div>
-  {''.join(groups)}
-</section>""")
-    latest = ""
-    if notes:
-        latest = ('<section class="section" id="notes"><div class="section-head"><h2>Latest notes</h2>'
-                  '<p class="muted">Short write-ups of what I learned building these.</p></div><ul class="notes">'
-                  + "".join(f'<li><a href="notes/{e(n["slug"])}.html">{e(n["title"])}</a><span class="muted small">{e(n.get("date", ""))}</span></li>'
-                            for n in notes[:3]) + "</ul></section>")
-    body = f"""
-<section class="hero">
-  <p class="kicker">{e(s['role'])}</p>
-  <h1>{e(s['name'])}</h1>
-  <p class="lede">{e(s['headline'])}</p>
-  <p class="sub">{e(s['lede'])}</p>
-  <p class="cta"><a class="btn primary" href="#work">See the work</a><a class="btn" href="{e(s['linkedin'])}" rel="me">Connect on LinkedIn</a><a class="btn" href="{e(s['github'])}" rel="me">GitHub</a></p>
-</section>
-<section class="stats" aria-label="At a glance">{stats}</section>
-<p class="muted small asof">Systems figures come from the verified status export of my local test dashboard{f', {e(kp["when"])}' if kp['when'] else ''}.</p>
-<section class="section" id="work" aria-labelledby="h-featured"><div class="section-head"><h2 id="h-featured">Featured</h2></div>
-<div class="features">{''.join(feats)}</div></section>
-{''.join(secs)}
-{latest}
-<section class="section how"><div class="section-head"><h2>How I work</h2></div><div class="cols">
-  <div><h3>Requirements first</h3><p>Each project starts from a short product requirements doc: the problem, what must be true, how it will be tested and what the benchmark should show.</p></div>
-  <div><h3>Evidence over claims</h3><p>Tests trace back to requirements, and benchmarks are written as hypotheses and reported as met or missed, including the unflattering results.</p></div>
-  <div><h3>Private by default</h3><p>The apps run on the device, with no accounts, ads or tracking, and each one has a public support and privacy page.</p></div>
-  <div><h3>AI pair programming, openly</h3><p>{e(s['ai_note'])}</p></div>
-</div><p><a href="about.html">More about me and my skills →</a></p></section>"""
-    return page(cfg, f"{s['name']} · {s['role']}", body, nav="work")
+        groups = [(tr["title"], [m for m in items if m.get("track") == tr["key"]]) for tr in sec.get("tracks", [])]
+        groups.append((sec.get("rest_title", "") if groups else "", [m for m in items if not m.get("track")]))
+        lists = "".join((f"<h3>{e(t)}</h3>" if t else "") + f'<ul class="list">{"".join(row(m) for m in ms)}</ul>' for t, ms in groups if ms)
+        about = ' <a href="work/systems.html">How the fifteen systems were built</a>.' if sec["key"] == "systems" else ""
+        secs.append(f'<section class="section" id="{e(sec["key"])}"><h2>{e(sec["title"])}</h2><p>{e(sec["blurb"])}{about}</p>{lists}</section>')
+    body = f'<h1 class="page-title">All projects</h1>{"".join(secs)}'
+    return page(cfg, f"All projects · {cfg['site']['name']}", body, path="projects.html", nav="work")
 
 
 def _track_index(cfg: dict, m: dict) -> int:
@@ -583,7 +533,7 @@ def work_page(cfg: dict, m: dict, systems: dict, prev: dict | None, nxt: dict | 
         f'<a href="{e(nxt["id"])}.html">{e(nxt["name"])} →</a>' if nxt else "<span></span>") + "</nav>"
     body = f"""
 <article class="work sec-{e(m['section'])}">
-  <p class="crumbs"><a href="../index.html#{e(sec['key'])}">{e(sec['title'])}</a></p>
+  <p class="crumbs"><a href="../projects.html#{e(sec['key'])}">{e(sec['title'])}</a></p>
   <div class="work-head">{thumb(m, '../', 'big')}<div>
     <h1>{e(m.get('full_name') or m['name'])}</h1>
     <p class="kind">{e(m.get('kind', ''))}{f' · {e(plat)}' if plat else ''}</p></div></div>
@@ -619,12 +569,11 @@ def about_page(cfg: dict, manifests: list[dict]) -> str:
                       f'<th>Where you can see it</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
     body = f"""
 <article class="about">
-  <p class="kicker">{e(s['role'])}</p>
   <h1>About me</h1>
   <div class="md">{intro}</div>
   <p class="cta"><a class="btn primary" href="{e(s['linkedin'])}" rel="me">Connect on LinkedIn</a><a class="btn" href="{e(s['github'])}" rel="me">GitHub</a></p>
-  <h2 class="divider">Skills, with evidence</h2>
-  <p class="muted">Each skill links to the projects that show it. The links are worked out from each project’s stack, so they stay current.</p>
+  <h2 class="divider">Skills</h2>
+  <p class="muted">With the projects that use them.</p>
   {''.join(groups)}
 </article>"""
     return page(cfg, f"About · {s['name']}", body, description=f"About {s['name']}: {s['headline']}", path="about.html", nav="about")
@@ -633,8 +582,8 @@ def about_page(cfg: dict, manifests: list[dict]) -> str:
 def notes_index(cfg: dict, notes: list[dict]) -> str:
     items = "".join(f'<li><a href="{e(n["slug"])}.html">{e(n["title"])}</a><span class="muted small">{e(n.get("date", ""))}'
                     f'{" · draft" if n.get("draft") else ""}</span><p>{e(n.get("summary", ""))}</p></li>' for n in notes)
-    body = f"""<article class="notes-page"><h1>Notes</h1>
-<p class="lede">Weekly lessons from building apps, AI tools and systems from scratch. Each one is also posted on LinkedIn.</p>
+    body = f"""<article class="notes-page"><h1>Writing</h1>
+<p class="lede">What I learned building these projects.</p>
 {f'<ul class="notes long">{items}</ul>' if notes else '<p class="muted">The first note is coming soon.</p>'}</article>"""
     return page(cfg, f"Notes · {cfg['site']['name']}", body, depth=1, path="notes/", nav="notes")
 
@@ -684,7 +633,6 @@ def og_images(cfg: dict, manifests: list[dict], out: Path) -> int:
                     pass
             return f
         return ImageFont.load_default()
-    colors = {"ios": "#2a78d6", "systems": "#1baf7a", "ai": "#eb6834"}
     def wrap(draw, text, f, width):
         words, lines, cur = text.split(), [], ""
         for w in words:
@@ -695,35 +643,34 @@ def og_images(cfg: dict, manifests: list[dict], out: Path) -> int:
                 lines.append(cur)
                 cur = w
         return lines + [cur] if cur else lines
-    def render(path: Path, kicker: str, title: str, text: str, accent: str, icon: str | None):
-        img = Image.new("RGB", (1200, 630), "#fcfcfb")
+    def render(path: Path, kicker: str, title: str, text: str, icon: str | None):
+        img = Image.new("RGB", (1200, 630), "#16324a")
         d = ImageDraw.Draw(img)
-        d.rectangle([0, 0, 1200, 14], fill=accent)
         x = 80
         if icon and (ROOT / "static" / icon).exists():
             ic = Image.open(ROOT / "static" / icon).convert("RGBA").resize((150, 150))
             mask = Image.new("L", (150, 150), 0)
             ImageDraw.Draw(mask).rounded_rectangle([0, 0, 150, 150], radius=34, fill=255)
             img.paste(ic, (970, 80), mask)
-        d.text((x, 90), kicker.upper(), font=font(28), fill="#52514e")
+        d.text((x, 90), kicker, font=font(28), fill="#c5d3df")
         y = 140
         for ln in wrap(d, title, font(68, True), 860 if icon else 1040)[:2]:
-            d.text((x, y), ln, font=font(68, True), fill="#0b0b0b")
+            d.text((x, y), ln, font=font(68, True), fill="#ffffff")
             y += 82
         y += 18
         for ln in wrap(d, text, font(34), 1040)[:4]:
-            d.text((x, y), ln, font=font(34), fill="#52514e")
+            d.text((x, y), ln, font=font(34), fill="#c5d3df")
             y += 48
-        d.text((x, 545), f"{cfg['site']['name']}  ·  {site_url(cfg).replace('https://', '')}", font=font(28), fill="#77766f")
+        d.text((x, 545), f"{cfg['site']['name']}  ·  {site_url(cfg).replace('https://', '')}", font=font(28), fill="#c5d3df")
         img.save(path, optimize=True)
     (out / "assets" / "og").mkdir(parents=True, exist_ok=True)
     s = cfg["site"]
-    render(out / "assets" / "og" / "home.png", s["role"], s["name"], s["headline"], "#2a78d6", None)
+    render(out / "assets" / "og" / "home.png", s["role"], s["name"], s["headline"], None)
     own = [m for m in manifests if not m.get("external")]  # external projects ship their own og.png
     for m in own:
         sec = next(x["title"] for x in cfg["sections"] if x["key"] == m["section"])
         render(out / "assets" / "og" / f"{m['id']}.png", sec, m.get("full_name") or m["name"], m["tagline"],
-               colors.get(m["section"], "#2a78d6"), (m.get("images") or {}).get("icon"))
+               (m.get("images") or {}).get("icon"))
     return 1 + len(own)
 
 
@@ -799,6 +746,7 @@ def build(out: Path, drafts: bool) -> None:
     manifests = [m for m in all_m if not m.get("hidden")]
     systems = load_systems(cfg)
     notes = load_notes(drafts)
+    cfg["_has_notes"] = bool(notes)
     if out.exists():
         shutil.rmtree(out)
     (out / "work").mkdir(parents=True)
@@ -810,7 +758,8 @@ def build(out: Path, drafts: bool) -> None:
     (out / ".nojekyll").write_text("")
     if cfg["site"].get("custom_domain"):
         (out / "CNAME").write_text(cfg["site"]["custom_domain"] + "\n")
-    (out / "index.html").write_text(index_page(cfg, manifests, systems, notes))
+    (out / "index.html").write_text(index_page(cfg, notes))
+    (out / "projects.html").write_text(projects_page(cfg, manifests))
     (out / "about.html").write_text(about_page(cfg, manifests))
     order = [m for sec in cfg["sections"] for m in sorted((x for x in manifests if x["section"] == sec["key"] and not x.get("external")),
                                                           key=lambda x: (0 if x.get("metrics_from") else 1, x.get("order", 99)))]
@@ -824,14 +773,14 @@ def build(out: Path, drafts: bool) -> None:
     (out / "404.html").write_text(not_found(cfg))
     (out / "hub-index.json").write_text(hub_index(cfg, manifests, systems))
     base = site_url(cfg)
-    urls = [f"{base}/", f"{base}/about.html", f"{base}/notes/"] + [f"{base}/work/{m['id']}.html" for m in order] + \
+    urls = [f"{base}/", f"{base}/projects.html", f"{base}/about.html"] + ([f"{base}/notes/"] if notes else []) + [f"{base}/work/{m['id']}.html" for m in order] + \
            [f"{base}/notes/{nt['slug']}.html" for nt in notes if not nt.get("draft")]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
     n_og = og_images(cfg, manifests, out)
     hidden = [m["id"] for m in all_m if m.get("hidden")]
-    print(f"built {3 + len(order) + len(notes)} pages, {sum(1 for m in manifests if not m.get('metrics_from'))} project cards"
+    print(f"built {4 + len(order) + len(notes)} pages, {sum(1 for m in manifests if not m.get('metrics_from'))} project cards"
           f"{f', {n_og} social images' if n_og else ' (install Pillow for social images)'} into {out}"
           f"{f'; hidden: {", ".join(hidden)}' if hidden else ''}")
 

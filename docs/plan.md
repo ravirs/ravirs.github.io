@@ -1,5 +1,7 @@
 # Profile hub: information architecture, hosting and the manifest pattern
 
+> **December 2026 redesign:** the home page now shows six selected projects and experience, and `projects.html` lists everything else. The stat tiles, colored section accents and card grid described below are gone.
+
 ## 1. Information architecture
 
 One hub, three surfaces that all point back to it:
