@@ -49,7 +49,7 @@ also renders a 1200×630 social preview image per page (what LinkedIn shows when
 - **New project:** `python3 build.py new <id> <section>`, or commit a `showcase.json` to that project's repo and build with `--fetch`.
 - **New weekly note:** add `content/notes/YYYY-MM-DD-slug.md` with `draft: false`, build, push. Republish on Medium with the canonical link set to the note's URL.
 - **Home page projects:** edit `selected` in `hub.json`. Every other project appears on `projects.html`.
-- **Photo:** put it in `static/img/home/` and set `site.photo` in `hub.json`, for example `img/home/photo.jpg`. A placeholder is there now.
+- **Photo:** `static/img/home/photo.jpg`, shown as a circle. To change it, replace the file and update `site.photo_alt` in `hub.json`.
 - **Custom domain:** set `site.custom_domain` in `hub.json` (see `docs/plan.md` first).
 
 Many of these projects were built with AI pair programmers, mostly Claude Code, and so was this site generator.

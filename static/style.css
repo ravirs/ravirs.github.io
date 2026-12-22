@@ -34,7 +34,7 @@ pre { background: var(--fill); padding: 14px 16px; overflow-x: auto; } pre code 
 .hero { padding: 56px 0 28px; }
 .hero.with-photo { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 56px; align-items: start; }
 .hero h1 { max-width: 19em; } .hero p { font-size: 19px; margin-top: 16px; }
-.photo { display: block; width: 210px; aspect-ratio: 4 / 5; object-fit: cover; }
+.photo { display: block; width: 210px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 .profiles a { margin-right: 22px; }
 .section { padding-top: 36px; } .section > h2 { margin-bottom: 18px; }
 .proj { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px; padding: 28px 0; border-top: 1px solid var(--line); align-items: start; }
