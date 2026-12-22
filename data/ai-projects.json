@@ -1,0 +1,110 @@
+{
+  "title": "Eight AI projects you can try in the browser",
+  "lede": "Tools that control what AI agents may do, look after company data, and find causes and savings. Each has a demo that opens in one click and its full code on GitHub.",
+  "note": "The demos replay recorded runs on made-up or public data, so there is nothing to install. No project has been scored with a live AI model yet. Where a script or simulated model stood in, the entry says so.",
+  "groups": [
+    {
+      "title": "Keeping AI agents under control",
+      "projects": [
+        {
+          "id": "enterprise-mcp-gateway",
+          "name": "Enterprise MCP Gateway",
+          "what": "Sits between AI agents and the tools they call. Every call passes four checks and is logged before it goes through.",
+          "try": "Pick a call, such as a tool that was secretly altered, and see which check stops it.",
+          "figure": "9.3 ms",
+          "result": "added per call at the 95th percentile, at 50 calls a second",
+          "basis": "Real gateway, with sample tool servers and made-up data.",
+          "stack": ["Python", "FastAPI", "MCP", "Postgres", "Redis"],
+          "alt": "The gateway demo: an altered tool passes the token and access checks, then is refused at the definition check"
+        },
+        {
+          "id": "agenttrust",
+          "name": "AgentTrust",
+          "what": "Allows, denies or holds each agent action for a person to approve, and keeps a record that shows any later tampering.",
+          "try": "Edit the audit log and watch your browser catch the change.",
+          "figure": "20 of 20",
+          "result": "unsafe test scenarios stopped, and 10 of 10 safe ones let through",
+          "basis": "Real service. The agent's choices were scripted, and the scenarios were written alongside the product.",
+          "stack": ["Python", "FastAPI", "Postgres", "Cedar", "React"],
+          "alt": "The AgentTrust demo: a refund agent's actions, each marked allowed, held or denied with the reason"
+        }
+      ]
+    },
+    {
+      "title": "Putting AI to work on data",
+      "projects": [
+        {
+          "id": "ai-native-data-platform",
+          "name": "AI-Native Data Platform",
+          "what": "People and AI agents get their numbers from the same defined metrics, and each sees only the rows and columns their role allows.",
+          "try": "Ask one question as four different people and compare the answers.",
+          "figure": "0 leaks",
+          "result": "of restricted data across 10 questions that tried to get it",
+          "basis": "Real platform on invented retail data. A keyword matcher read the questions, not an AI model.",
+          "stack": ["Python", "DuckDB", "dbt", "MetricFlow", "MCP"],
+          "alt": "The data platform demo: the same question answered differently for an analyst, finance, a regional manager and a data steward"
+        },
+        {
+          "id": "autonomous-data-engineer",
+          "name": "Autonomous Data Engineer",
+          "what": "An agent that repairs broken data pipelines and proves each fix on a copy of the data before anyone approves it.",
+          "try": "Choose between two fixes that both look right, and see which one corrupts the numbers.",
+          "figure": "10 of 10",
+          "result": "tempting wrong fixes caught by the test bench",
+          "basis": "Synthetic shop data. The fixes shown were written by hand, and the agent has not been scored.",
+          "stack": ["Python", "Dagster", "dbt", "DuckDB", "Postgres"],
+          "alt": "The data engineer demo: a failed daily run with 52 duplicated payment IDs and two possible fixes"
+        },
+        {
+          "id": "self-improving-sql-agent",
+          "name": "Self-Improving SQL Agent",
+          "what": "Turns plain-English questions into SQL and learns from corrections, but only after a correction passes a test and a person approves it.",
+          "try": "Send it a wrong correction and see it turned away.",
+          "figure": "500",
+          "result": "public benchmark questions set up for scoring; accuracy is not measured yet",
+          "basis": "Real project code on invented shop data. A script stands in for the language model.",
+          "stack": ["Python", "SQLite", "sqlglot", "FastAPI"],
+          "alt": "The SQL agent demo: a wrong revenue answer by city beside the correction a person sends"
+        },
+        {
+          "id": "ai-data-architect-copilot",
+          "name": "AI Data Architect Copilot",
+          "what": "Turns a business brief into a database design, tests it against 12 fixed rules and a real PostgreSQL, and records why each table exists.",
+          "try": "Walk through a design from brief to finished tables.",
+          "figure": "35 of 38",
+          "result": "defects planted in 8 test schemas found by the rules",
+          "basis": "The checks and database results are real, and the AI replies were scripted. The same author wrote the rules and the defects.",
+          "stack": ["Python", "FastAPI", "PostgreSQL", "React"],
+          "alt": "The copilot demo: a diagram of a sales database with coloured dots on the tables that have a finding"
+        }
+      ]
+    },
+    {
+      "title": "Finding savings and causes",
+      "projects": [
+        {
+          "id": "llm-inference-router",
+          "name": "LLM Inference Router",
+          "what": "Sends each request to the cheapest AI model likely to answer it well, switches provider in an outage and keeps to a daily budget.",
+          "try": "Take a provider down or use up the budget, and see where the request goes.",
+          "figure": "54% cheaper",
+          "result": "than always using the top model, at 0.8 points lower accuracy, on 1,007 short-answer questions",
+          "basis": "Measured on public answers recorded from 2025 models, not the ones it routes to today. The demo's models are simulated.",
+          "stack": ["Python", "FastAPI", "LiteLLM", "Postgres"],
+          "alt": "The router results: a chart of accuracy against cost, with routing policies compared to single models"
+        },
+        {
+          "id": "fabmind",
+          "name": "FabMind",
+          "what": "Finds the likely cause when a chip factory's yield drops, with the evidence for and against each suspect.",
+          "try": "Test the suspects yourself, then reveal the true answer.",
+          "figure": "90%",
+          "result": "of misleading cases had the true cause ranked first, against 56% for the usual check",
+          "basis": "Simulated factory data and a scripted investigation, both by the same author, so a real factory would be harder.",
+          "stack": ["Python", "pandas", "SciPy", "PyTorch"],
+          "alt": "The FabMind demo: a wafer map with a dark stripe of failures beside a chart of yield by lot"
+        }
+      ]
+    }
+  ]
+}
