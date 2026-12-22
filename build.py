@@ -409,7 +409,7 @@ def page(cfg: dict, title: str, body: str, depth: int = 0, description: str | No
     base = site_url(cfg)
     desc = description or s["headline"]
     url = f"{base}/{path}"
-    navs = [("index.html#work", "Work", "work"), ("about.html", "About & skills", "about"), ("notes/index.html", "Notes", "notes")]
+    navs = [("index.html#work", "Work", "work"), ("ai/", "AI projects", "ai"), ("about.html", "About & skills", "about"), ("notes/index.html", "Notes", "notes")]
     links = "".join(f'<a href="{up}{href}"{" aria-current=\"page\"" if key == nav else ""}>{lbl}</a>' for href, lbl, key in navs)
     return f"""<!doctype html>
 <html lang="en">
@@ -527,7 +527,7 @@ def index_page(cfg: dict, manifests: list[dict], systems: dict, notes: list[dict
   <h1>{e(s['name'])}</h1>
   <p class="lede">{e(s['headline'])}</p>
   <p class="sub">{e(s['lede'])}</p>
-  <p class="cta"><a class="btn primary" href="#work">See the work</a><a class="btn" href="{e(s['linkedin'])}" rel="me">Connect on LinkedIn</a><a class="btn" href="{e(s['github'])}" rel="me">GitHub</a></p>
+  <p class="cta"><a class="btn primary" href="#work">See the work</a><a class="btn" href="ai/">Try the AI demos</a><a class="btn" href="{e(s['linkedin'])}" rel="me">Connect on LinkedIn</a><a class="btn" href="{e(s['github'])}" rel="me">GitHub</a></p>
 </section>
 <section class="stats" aria-label="At a glance">{stats}</section>
 <p class="muted small asof">Systems figures come from the verified status export of my local test dashboard{f', {e(kp["when"])}' if kp['when'] else ''}.</p>
@@ -600,6 +600,36 @@ def work_page(cfg: dict, m: dict, systems: dict, prev: dict | None, nxt: dict | 
     og = f"og/{m['id']}.png"
     return page(cfg, f"{m.get('full_name') or m['name']} · {cfg['site']['name']}", body, depth=1,
                 description=m["tagline"], path=f"work/{m['id']}.html", og=og, nav="work")
+
+
+def ai_page(cfg: dict) -> str:
+    """/ai/: the AI projects that have a click-through demo, from data/ai-projects.json."""
+    d = json.loads((ROOT / "data" / "ai-projects.json").read_text())
+    s, first, groups = cfg["site"], True, []
+    for g in d["groups"]:
+        rows = []
+        for p in g["projects"]:
+            demo, code = f"{s['base_url']}/{p['id']}/", f"{s['github']}/{p['id']}"
+            rows.append(f"""<article class="demo" id="{e(p['id'])}">
+  <a class="demo-shot" href="{e(demo)}" tabindex="-1" aria-hidden="true"><img src="../assets/img/ai-projects/{e(p['id'])}.jpg" alt="{e(p['alt'])}" width="1280" height="800"{'' if first else ' loading="lazy"'}></a>
+  <div><h3>{e(p['name'])}</h3>
+  <p>{e(p['what'])}</p>
+  <p><b>Try it:</b> {e(p['try'])}</p>
+  <p class="demo-result"><b>{e(p['figure'])}</b> <span>{e(p['result'])}</span></p>
+  <p class="muted small">{e(p['basis'])}</p>
+  <div class="chips">{''.join(chip(x) for x in p['stack'])}</div>
+  <div class="links"><a class="btn primary" href="{e(demo)}" aria-label="Open the {e(p['name'])} demo">Open the demo</a><a class="btn" href="{e(code)}" aria-label="{e(p['name'])} code on GitHub">Code on GitHub</a></div></div>
+</article>""")
+            first = False
+        groups.append(f'<section class="section sec-ai"><div class="section-head"><h2>{e(g["title"])}</h2></div>{"".join(rows)}</section>')
+    body = f"""
+<section class="hero">
+  <h1>{e(d['title'])}</h1>
+  <p class="lede">{e(d['lede'])}</p>
+  <p class="sub">{e(d['note'])}</p>
+</section>
+{''.join(groups)}"""
+    return page(cfg, f"AI projects · {s['name']}", body, depth=1, description=d["lede"], path="ai/", nav="ai")
 
 
 def about_page(cfg: dict, manifests: list[dict]) -> str:
@@ -811,6 +841,8 @@ def build(out: Path, drafts: bool) -> None:
     if cfg["site"].get("custom_domain"):
         (out / "CNAME").write_text(cfg["site"]["custom_domain"] + "\n")
     (out / "index.html").write_text(index_page(cfg, manifests, systems, notes))
+    (out / "ai").mkdir()
+    (out / "ai" / "index.html").write_text(ai_page(cfg))
     (out / "about.html").write_text(about_page(cfg, manifests))
     order = [m for sec in cfg["sections"] for m in sorted((x for x in manifests if x["section"] == sec["key"] and not x.get("external")),
                                                           key=lambda x: (0 if x.get("metrics_from") else 1, x.get("order", 99)))]
@@ -824,14 +856,14 @@ def build(out: Path, drafts: bool) -> None:
     (out / "404.html").write_text(not_found(cfg))
     (out / "hub-index.json").write_text(hub_index(cfg, manifests, systems))
     base = site_url(cfg)
-    urls = [f"{base}/", f"{base}/about.html", f"{base}/notes/"] + [f"{base}/work/{m['id']}.html" for m in order] + \
+    urls = [f"{base}/", f"{base}/ai/", f"{base}/about.html", f"{base}/notes/"] + [f"{base}/work/{m['id']}.html" for m in order] + \
            [f"{base}/notes/{nt['slug']}.html" for nt in notes if not nt.get("draft")]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
     n_og = og_images(cfg, manifests, out)
     hidden = [m["id"] for m in all_m if m.get("hidden")]
-    print(f"built {3 + len(order) + len(notes)} pages, {sum(1 for m in manifests if not m.get('metrics_from'))} project cards"
+    print(f"built {4 + len(order) + len(notes)} pages, {sum(1 for m in manifests if not m.get('metrics_from'))} project cards"
           f"{f', {n_og} social images' if n_og else ' (install Pillow for social images)'} into {out}"
           f"{f'; hidden: {", ".join(hidden)}' if hidden else ''}")
 

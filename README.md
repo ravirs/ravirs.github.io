@@ -34,6 +34,7 @@ also renders a 1200×630 social preview image per page (what LinkedIn shows when
 |---|---|
 | `hub.json` | Site config: name, headline, links, sections, featured items, home-page stats, skills groups |
 | `manifests/*.json` | One card per project ([schema](schema/showcase.schema.json)) |
+| `data/ai-projects.json` | The [AI projects](https://ravirs.github.io/ai/) page: text and figures for each demo (screenshots in `static/img/ai-projects/`) |
 | `content/about.md` | About page text |
 | `content/notes/*.md` | Long-form notes (front matter: `title`, `date`, `summary`, `draft`) |
 | `static/` | CSS, favicon, app icons and screenshots |
