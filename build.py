@@ -684,52 +684,15 @@ def hub_index(cfg: dict, manifests: list[dict], systems: dict) -> str:
                        "systems_kpis": systems_kpis(systems), "items": items}, indent=1, ensure_ascii=False) + "\n"
 
 
-def profile_readme(cfg: dict, manifests: list[dict], systems: dict) -> str:
-    s, kp, base = cfg["site"], systems_kpis(systems), site_url(cfg)
-    by_sec = {sec["key"]: sorted((m for m in manifests if m["section"] == sec["key"]), key=lambda m: m.get("order", 99))
-              for sec in cfg["sections"]}
-    def first_link(m):
-        L = m.get("links") or {}
-        return L.get("app_store") or L.get("site") or L.get("source") or f"{base}/work/{m['id']}.html"
-    sfs = next(m for m in manifests if m.get("metrics_from") == "systems")
-    sys_sec = next(x for x in cfg["sections"] if x["key"] == "systems")
-    lines = [f"# Hi, I'm {s['name'].split()[0]}", "",
-             f"**{s['role']}.** {cfg['readme']['intro']}", "",
-             f"\U0001F310 **[{base.replace('https://', '')}]({base})**: everything in one place · "
-             f"\U0001F4BC [LinkedIn]({s['linkedin']})", "",
-             " ".join(f"`{x}`" for x in cfg["readme"].get("tech", [])), "",
-             f"## {sfs['full_name']}", "",
-             f"{sfs['tagline']} [How they're built]({base}/work/{sfs['id']}.html).", "",
-             f"`{kp['p0']} core requirements verified` · `{kp['tests_passed']} acceptance tests passing` · "
-             f"`{kp['bench']} benchmark targets met`", "",
-             "| Area | Repos |", "|---|---|"]
-    for tr in sys_sec.get("tracks", []):
-        items = sorted((m for m in manifests if m.get("track") == tr["key"] and m.get("external")), key=lambda m: m.get("order", 99))
-        if not items:
-            continue
-        lines.append(f"| **{tr['title']}** | " + " · ".join(
-            f"[{m['name']}]({m['links']['source']}) ({m['kind']})" for m in items) + " |")
-    lines.append("")
-    for m in by_sec.get("systems", []):
-        if not m.get("external") and not m.get("metrics_from"):
-            lines += [f"Also: [{m['name']}]({first_link(m)}): {m['tagline']}", ""]
-    lines += ["## iPhone apps", "", "Private, offline-first, no accounts or tracking.", "", "| App | What it does | Links |", "|---|---|---|"]
-    for m in by_sec.get("ios", []):
-        L = m.get("links") or {}
-        links = " · ".join(x for x in [f"[App Store]({L['app_store']})" if L.get("app_store") else "Coming to the App Store",
-                                            f"[support]({L['support']})" if L.get("support") else "",
-                                            f"[details]({base}/work/{m['id']}.html)"] if x)
-        lines.append(f"| **{m['name']}** | {m['tagline']} | {links} |")
-    lines += ["", "## AI agents, vision & quant tools", ""]
-    for m in by_sec.get("ai", []):
-        src = (m.get("links") or {}).get("source")
-        lines.append(f"- **[{m['name']}]({src or base + '/work/' + m['id'] + '.html'})**: {m['tagline']}"
-                     + (" *(source private)*" if not src else ""))
-    lines += ["", "## How I work", "",
-              "Requirements first, tests that trace back to them, and benchmarks reported as met *or missed*. "
-              + s["ai_note"], "",
-              *([f"*{s['open_to']}*", ""] if s.get("open_to") else []),
-              f"<sub>Generated from the same manifests as [{base.replace('https://', '')}]({base}).</sub>", ""]
+def profile_readme(cfg: dict) -> str:
+    """The ravirs/ravirs profile README: the home page's intro and selected projects, in Markdown."""
+    s, base = cfg["site"], site_url(cfg)
+    lines = [f"# {s['short']}", "", s["headline"], "", "\n\n".join(s["lede"]), "",
+             f"[Website]({base}) · [LinkedIn]({s['linkedin']})", "", "## Selected projects", ""]
+    for p in cfg["selected"]:
+        lines += [f"**[{p['name']}]({p['source']})** ([demo]({p['url']}))  ", f"{p['text']}  ", f"*{p['tech']}*", ""]
+    lines += [f"There are more on the [projects page]({base}/projects.html), including my iPhone apps.", "",
+              "## How I use AI", "", s["ai_note"], ""]
     return "\n".join(lines)
 
 
@@ -829,9 +792,8 @@ if __name__ == "__main__":
         sys.exit(1 if errs else 0)
     elif a.command == "readme":
         c = load_config()
-        ms = [m for m in load_manifests() if not m.get("hidden")]
         (ROOT / "profile-readme").mkdir(exist_ok=True)
-        (ROOT / "profile-readme" / "README.md").write_text(profile_readme(c, ms, load_systems(c)))
+        (ROOT / "profile-readme" / "README.md").write_text(profile_readme(c))
         print("wrote profile-readme/README.md")
     elif a.command == "new":
         if len(a.args) != 2:
