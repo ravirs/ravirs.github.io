@@ -17,7 +17,8 @@
     "location": "",
     "open_to": "",
     "ai_note": "Many of these projects were built with AI pair programmers, mostly Claude Code. The product decisions, architecture, review and verification are mine: I write the requirements, read the code, run the tests and break things on purpose.",
-    "photo": "img/home/photo-placeholder.svg"
+    "photo": "img/home/photo.jpg",
+    "photo_alt": "A yellow Yamaha sport bike parked beside a wooden fence"
   },
   "sections": [
     {

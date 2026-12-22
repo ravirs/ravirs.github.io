@@ -451,7 +451,7 @@ def index_page(cfg: dict, notes: list[dict]) -> str:
     plain = "".join(project(it) for it in items if not it.get("image"))
     jobs = "".join(f'<div class="job"><p class="meta">{e(j["when"])}</p><div><h3>{e(j["title"])}</h3><p>{e(j["text"])}</p></div></div>'
                    for j in cfg.get("experience", []))
-    photo = f'<img class="photo" src="assets/{e(s["photo"])}" alt="{e(s["name"])}">' if s.get("photo") else ""
+    photo = f'<img class="photo" src="assets/{e(s["photo"])}" alt="{e(s.get("photo_alt") or s["name"])}">' if s.get("photo") else ""
     latest = ""
     if notes:
         latest = ('<section class="section" id="notes"><h2>Writing</h2><ul class="notes">'
